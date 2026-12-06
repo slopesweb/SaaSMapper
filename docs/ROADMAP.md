@@ -9,3 +9,9 @@
 | P4 | Wassenger operator walkthrough, then Respond.io, then WATI.io | Separate scope and approval per target |
 
 Future: optional local vision analysis and multi-user storage only after ADR and privacy approval. No collection of credentials, customer messages or billing details.
+
+## Production release
+
+See [Feature 002](../specs/002-production-release/spec.md) for project isolation,
+platform templates, annotated capture history, matrices, backup/restore and
+distribution gates. The P4 human pilot sequence remains separate.
