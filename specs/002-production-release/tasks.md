@@ -6,4 +6,4 @@
 - [x] R004 Add coverage matrix, Markdown, backup and transactional restoration.
 - [x] R005 Validate responsive UI, keyboard operation, locales and themes.
 - [x] R006 Validate clean installation and distribute source with hashes.
-- [ ] R007 Verify private remote, CI, synchronized main and private release.
+- [x] R007 Verify private remote, local CI, synchronized main and private release.

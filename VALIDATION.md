@@ -86,3 +86,18 @@ release files other than itself.
   release branch because the Actions allowance or overage block is unverified.
   Local test/build/audit results do not establish hosted-runner execution.
 - No authenticated or live review was performed for any bundled provider.
+
+## Stable promotion via local CI
+
+The operator accepted the documented local gate for stable promotion. The
+private v1.0.0 ZIP was downloaded from GitHub and checked against the published
+SHA-256 `69afa3dab138dc92d6fe9faabdb107be6dfd953183718638375076b6316a4ca4`.
+Its archive comment matched tag commit `b4eb52283a0b5dca58306a1b52d1108e69764d2c`.
+ZIP CRCs, archive paths and all 77 packaged file hashes passed.
+
+From a clean extraction, `npm ci --ignore-scripts`, `npm test` (10 passed),
+`npm run build`, `npm audit --omit=dev` (0 reported vulnerabilities), the
+isolated loopback startup smoke test, and both sandboxed Chromium suites passed.
+The production suite passed its four responsive widths and the axe-core
+checks in both themes. Hosted Actions remains configured with its job gated
+off. See [human validation](docs/HUMAN_VALIDATION.md) for remaining checks.
