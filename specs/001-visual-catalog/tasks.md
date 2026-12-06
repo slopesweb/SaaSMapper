@@ -18,8 +18,8 @@
 
 ## P3: Review and portability
 
-- [ ] T008 Implement comparison, hash grouping and ZIP export.
-- [ ] T009 Validate offline extraction and restoration of viewable reports.
+- [x] T008 Implement comparison, hash grouping and ZIP export.
+- [x] T009 Validate offline extraction and restoration of viewable reports.
 
 ## P4: Operator pilot
 

@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { resolve, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { addCapture, imageLimit, label, manifest, profilePath, render } from './catalog.mjs';
+import { duplicateGroups, portableReport, review } from './report.mjs';
 import { profile, profiles, saveProfile } from './profiles.mjs';
 
 const assets = new Map([
@@ -36,7 +37,7 @@ export function catalogServer({root = resolve('workspace'), brand = 'Visual Cata
       response.writeHead(status, {'Content-Type': type + '; charset=utf-8'});
       response.end(type === 'application/json' ? JSON.stringify(body) : body);
     }
-    if (request.headers.host !== host || (request.headers.origin && request.headers.origin !== `http://${host}`)) {
+    if (request.headers.host !== host || request.headers['sec-fetch-site'] === 'cross-site' || (request.headers.origin && request.headers.origin !== `http://${host}`)) {
       return send({error: 'Local origin required'}, undefined, 403);
     }
     const path = new URL(request.url, `http://${host}`).pathname;
@@ -46,6 +47,15 @@ export function catalogServer({root = resolve('workspace'), brand = 'Visual Cata
         return send(await readFile(new URL(`./ui/${asset[0]}`, import.meta.url)), asset[1]);
       }
       if (request.method === 'GET' && path === '/api/profiles') return send({brand, profiles: await profiles(root)});
+      if (request.method === 'GET' && path === '/api/review') {
+        const entries = await review(root);
+        return send({entries, duplicates: duplicateGroups(entries)});
+      }
+      if (request.method === 'GET' && path === '/api/report.zip') {
+        const zip = await portableReport(root, brand);
+        response.writeHead(200, {'Content-Type': 'application/zip', 'Content-Disposition': 'attachment; filename="visual-catalog.zip"'});
+        return response.end(zip);
+      }
       const match = /^\/api\/profiles\/([a-z0-9][a-z0-9-]{0,63})(?:\/(.*))?$/.exec(path);
       if (!match) return send({error: 'Not found'}, undefined, 404);
       const [, id, action] = match;

@@ -10,5 +10,10 @@ export const messages = {
   masked: 'Mask applied. Review and approve the updated screenshot.',
   captureUnavailable: 'Screen capture is unavailable. Use a system screenshot and paste or import it.',
   captureCanceled: 'No frame was captured.',
+  sides: ['Left screenshot', 'Right screenshot'],
+  chooseScreenshot: 'Choose a screenshot',
+  sameHash: 'The files have identical SHA-256 hashes.',
+  differentHash: 'The files have different SHA-256 hashes.',
+  noDuplicates: 'No matching hashes.',
   saved: 'Screenshot stored locally.', invalidImage: 'Choose a decodable PNG or JPEG up to 20 MiB.'
 };

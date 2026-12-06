@@ -25,3 +25,12 @@ through the operator button with a synthetic MediaStream, checked that the
 track stopped, discarded a draft without storage, then checked that an opaque
 black mask replaced the selected pixels on disk and forced renewed approval.
 The native operating-system source chooser requires an interactive desktop.
+
+## P3
+
+`npm test`: 5 passed, 0 failed. Coverage includes local origin enforcement,
+approval, checklist reasons, exact hash grouping, reproducible ZIP output and
+rejection of altered image bytes. The sandboxed Chromium run passed P1–P3,
+including synthetic clipboard paste, side-by-side comparison across profiles,
+`unzip -t`, byte comparison against the fixture and opening the extracted
+report and screenshot in an offline browser context.

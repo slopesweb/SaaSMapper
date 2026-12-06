@@ -1,8 +1,12 @@
 import assert from 'node:assert/strict';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+import { pathToFileURL } from 'node:url';
 import { once } from 'node:events';
-import { mkdtemp, rm } from 'node:fs/promises';
+import { mkdtemp, rm, readFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { addCapture } from '../src/catalog.mjs';
 import { catalogServer } from '../src/server.mjs';
 
 const {chromium} = await import(process.env.SAASMAPPER_PLAYWRIGHT ?? 'playwright');
@@ -28,6 +32,7 @@ try {
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 400);
   page.once('dialog', dialog => dialog.accept('synthetic'));
   await page.getByRole('button', {name: 'New profile'}).click();
+  await page.locator('#settings input[name=name]:focus').waitFor();
   await page.getByLabel('Profile name').fill('Synthetic');
   await page.getByRole('button', {name: 'Add checklist item'}).click();
   await page.getByLabel('Item label').fill('Overview');
@@ -52,6 +57,14 @@ try {
   assert.match(await report.text(), /Synthetic limitation/);
   const manifest = await (await page.request.get(origin + '/api/profiles/synthetic/manifest.json')).json();
   assert.deepEqual(manifest.captures[0].tags, ['demo', 'fixture']);
+  await page.locator('#paste').evaluate((input, bytes) => {
+    const transfer = new DataTransfer();
+    transfer.items.add(new File([new Uint8Array(bytes)], 'clipboard.png', {type: 'image/png'}));
+    input.dispatchEvent(new ClipboardEvent('paste', {clipboardData: transfer, bubbles: true, cancelable: true}));
+  }, [...png]);
+  await page.getByText('Screenshot: 320 × 160 pixels').waitFor();
+  await page.getByRole('button', {name: 'Cancel draft'}).click();
+
   await page.evaluate(() => {
     // Supply a synthetic source after the button click; no native picker automation.
     navigator.mediaDevices.getDisplayMedia = async () => {
@@ -94,8 +107,40 @@ try {
     return [Array.from(context.getImageData(0, 0, 1, 1).data), Array.from(context.getImageData(20, 20, 1, 1).data)];
   });
   assert.deepEqual(pixels, [[0, 0, 0, 255], [255, 255, 255, 255]]);
+  await addCapture(root, {
+    profile: 'second-synthetic', bytes: png, title: 'Second profile screenshot',
+    section: 'Overview', approved: true
+  });
+  await page.getByRole('button', {name: 'Load screenshots for comparison'}).click();
+  await page.getByLabel('Left screenshot').selectOption({label:
+    await page.getByLabel('Left screenshot').locator('option').filter({hasText: '· Synthetic screenshot ·'}).textContent()
+  });
+  await page.getByLabel('Right screenshot').selectOption({label:
+    await page.getByLabel('Right screenshot').locator('option').filter({hasText: '· Second profile screenshot ·'}).textContent()
+  });
+  await page.getByText('The files have identical SHA-256 hashes.').waitFor();
+  assert.equal(await page.locator('#duplicates details').count(), 1);
+  const [download] = await Promise.all([
+    page.waitForEvent('download'), page.getByRole('link', {name: 'Download portable report ZIP'}).click()
+  ]);
+  const zip = join(root, 'fixture.zip');
+  await download.saveAs(zip);
+  const run = promisify(execFile);
+  await run('unzip', ['-t', zip]);
+  const extracted = join(root, 'extracted');
+  await run('unzip', ['-q', zip, '-d', extracted]);
+  const exported = await readFile(join(extracted, 'profiles', 'synthetic', manifest.captures[0].file));
+  assert.deepEqual(exported, png);
+  const offline = await browser.newContext({offline: true});
+  const reportPage = await offline.newPage();
+  await reportPage.goto(pathToFileURL(join(extracted, 'index.html')).href);
+  await reportPage.getByRole('link', {name: 'Synthetic', exact: true}).click();
+  await reportPage.getByRole('heading', {name: 'Synthetic screenshot'}).waitFor();
+  await reportPage.getByRole('img', {name: 'Synthetic screenshot'}).scrollIntoViewIfNeeded();
+  await reportPage.waitForFunction(() => document.querySelector('img').naturalWidth === 320);
+  await offline.close();
   assert(requests.every(url => url.startsWith(origin) || url.startsWith('blob:')));
-  console.log('P1 and P2 browser checks passed');
+  console.log('P1–P3 browser checks passed');
 } finally {
   await browser.close();
   await new Promise(resolve => server.close(resolve));

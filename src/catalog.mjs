@@ -76,11 +76,11 @@ export function render(data, {brand = 'Visual Catalog', profile = {name: data.pr
   }).join('');
   return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'"><title>${escape(brand)} — ${escape(profile.name)}</title><style>body{font:16px system-ui;margin:2rem;max-width:1200px;color:#172033;background:#f3f5f8}article{background:white;padding:1rem;margin:1rem 0;border-radius:12px}img{max-width:100%;display:block}small{overflow-wrap:anywhere}</style><main><h1>${escape(profile.name)}</h1><p>${data.captures.length} approved captures.</p><h2>Operator-defined coverage</h2><ul>${coverage}</ul>${cards}</main></html>`;
 }
-export async function build(root, profile) {
+export async function build(root, profile, options) {
   const dir = profilePath(root,profile);
   const data = await manifest(root,profile);
   await mkdir(dir,{recursive:true,mode:0o700});
   const output = join(dir,'index.html');
-  await writeFile(output,render(data),{mode:0o600});
+  await writeFile(output,render(data, options),{mode:0o600});
   return output;
 }

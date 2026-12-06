@@ -109,7 +109,7 @@ function addItem(item = {label: '', status: 'pending', note: ''}) {
   return title;
 }
 
-async function load(id) {
+async function load(id, {updateSettings = true} = {}) {
   const result = await api(base(id));
   if (picker.value !== id) return;
   current = id;
@@ -121,6 +121,7 @@ async function load(id) {
   filter.replaceChildren(option('', t.allTags), ...tags.map(tag => option(tag)));
   if (tags.includes(tag)) filter.value = tag;
   renderCards();
+  if (!updateSettings) return;
   settings.elements.name.value = listing.profile.name;
   items.replaceChildren();
   for (const item of listing.profile.checklist) addItem(item);
@@ -207,6 +208,7 @@ $('#add-item').addEventListener('click', () => addItem().focus());
 settings.addEventListener('submit', run(async event => {
   event.preventDefault();
   const id = current;
+  if (picker.value !== id) return;
   const checklist = [...items.children].map(row => {
     const [title, state, note] = row.querySelectorAll('input, select');
     return {label: title.value, status: state.value, note: note.value};
@@ -272,11 +274,66 @@ draft.addEventListener('submit', run(async event => {
       image: await encode(draftBlob)
     });
     if (expected === revision) clearDraft();
-    await load(picker.value);
+    await load(picker.value, {updateSettings: false});
     announce(t.saved);
   } finally {
     submit.disabled = false;
   }
+}));
+
+$('#load-comparison').addEventListener('click', run(async () => {
+  const {entries, duplicates} = await api('/api/review');
+  const choices = entries.flatMap(({profile, data}) => data.captures.map(capture => ({profile, capture})));
+  const panes = $('#comparison-panes');
+  const selected = [...panes.querySelectorAll('select')].map(select => select.value);
+  panes.replaceChildren();
+  const byId = new Map(choices.map(choice => [choice.profile.id + '/' + choice.capture.id, choice]));
+  const selectors = [];
+  function compare() {
+    const [first, second] = selectors.map(select => byId.get(select.value));
+    $('#match-result').textContent = first && second
+      ? first.capture.sha256 === second.capture.sha256 ? t.sameHash : t.differentHash
+      : '';
+  }
+  for (const [index, caption] of t.sides.entries()) {
+    const pane = node('article');
+    const selector = node('select');
+    selector.append(option('', t.chooseScreenshot));
+    for (const [id, {profile, capture}] of byId) {
+      selector.append(option(id, [profile.name, capture.section, capture.title, capture.capturedAt].join(' · ')));
+    }
+    selector.value = byId.has(selected[index]) ? selected[index] : '';
+    const preview = node('div');
+    function display() {
+      preview.replaceChildren();
+      const choice = byId.get(selector.value);
+      if (choice) {
+        const image = node('img');
+        image.alt = choice.capture.title;
+        image.src = base(choice.profile.id) + '/' + choice.capture.file;
+        preview.append(node('h3', choice.capture.title), image);
+      }
+      compare();
+    }
+    selector.addEventListener('change', display);
+    selectors.push(selector);
+    pane.append(field(caption, selector), preview);
+    panes.append(pane);
+    display();
+  }
+  const groupList = $('#duplicates');
+  groupList.replaceChildren();
+  const names = new Map(entries.map(({profile}) => [profile.id, profile.name]));
+  for (const [hash, group] of duplicates) {
+    const details = node('details');
+    const list = node('ul');
+    for (const capture of group) list.append(node('li', names.get(capture.profile) + ' · ' + capture.title));
+    details.append(node('summary', `${group.length} · ${hash}`), list);
+    groupList.append(details);
+  }
+  if (!duplicates.length) groupList.append(node('p', t.noDuplicates));
+  $('#comparison-content').hidden = false;
+  selectors[0].focus();
 }));
 
 run(() => refresh())();

@@ -10,3 +10,5 @@
   tags, profile editing, coverage, and HTML/JSON reports.
 - P2: Add operator-triggered single-frame capture, clipboard input, local opaque
   masks and explicit reapproval after editing.
+- P3: Add cross-profile comparison, exact hash grouping, coverage summary and
+  reproducible offline ZIP export with image integrity checks.

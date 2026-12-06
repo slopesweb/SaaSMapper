@@ -10,7 +10,11 @@ export async function profile(root, id) {
   const dir = profilePath(root, id);
   for (const path of [join(dir, 'profile.json'), join(defaults, id + '.json')]) {
     try {
-      return JSON.parse(await readFile(path, 'utf8'));
+      const data = JSON.parse(await readFile(path, 'utf8'));
+      if (data.id !== id || typeof data.name !== 'string' || !Array.isArray(data.checklist)) {
+        throw new Error('Invalid profile configuration');
+      }
+      return data;
     } catch (error) {
       if (error.code !== 'ENOENT') throw error;
     }
