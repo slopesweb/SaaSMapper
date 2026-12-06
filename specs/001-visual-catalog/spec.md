@@ -19,3 +19,14 @@
 ## Acceptance
 
 Import of approved synthetic PNG succeeds; input without approval fails; invalid profile or image fails; repeated content uses one blob; malicious HTML metadata is rendered as text; no real target is contacted. Reports never imply exhaustive coverage.
+
+## Local milestone acceptance
+
+- P1: Edit profile labels and checklist items, record scoped coverage with
+  notes, import tagged screenshots and export HTML/JSON. Show existing captures.
+- P2: Begin capture on explicit action. Hold drafts in memory. Cancel discards
+  the image. Apply opaque masks to exported pixels before distinct approval.
+- P3: Compare captures across profiles, group exact duplicate hashes and
+  extract a portable ZIP with an offline report and its assets.
+- P4: Obtain scope approval before Wassenger. Require subsequent reviews and
+  separate authorization before each other provider.

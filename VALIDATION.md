@@ -1,3 +1,12 @@
 # Validation
 
 Seed validated on 2026-12-05 with Node.js 24.22.3: `npm test` succeeded (2 tests, 0 failures). Tests cover content hashing/deduplication, report output escaping, approval gate, invalid profile rejection and invalid image signature rejection. No live service was contacted. Image checks are signature-based, not complete decoding; the operator reviews and redacts images before import. Checklist management, GUI, interactive capture, GitHub remote creation, official Spec Kit initialization and live pilots remain future milestones.
+
+## Kickoff baseline
+
+On 2026-12-06, Node.js 22.23.1 ran `npm test`: 2 passed, 0 failed.
+`sha256sum -c SHA256SUMS` verified all 21 seed entries. Git was initialized
+locally with a dedicated implementation worktree. Specify CLI 1.4.6 matched
+the official annotated tag's commit
+`0595db95189247d4b8fc913c3a9acb2346d15fd1`. The Codex integration was initialized
+and the approved constitution was copied to Spec Kit memory.

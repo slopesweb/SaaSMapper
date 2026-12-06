@@ -1,10 +1,28 @@
-# Tasks
+# Tasks: Visual catalog
 
-- [x] Seed manifest and offline renderer.
-- [x] Seed CLI and synthetic tests.
-- [ ] Establish official Spec Kit scaffolding and plan.
-- [ ] Add local accessible UI and checklist editing.
-- [ ] Add review and redaction workflow.
-- [ ] Add comparison and portable reporting.
-- [ ] Conduct authorized human-led Wassenger pilot.
-- [ ] Review and approve separate Respond.io and WATI.io pilots.
+## Setup
+
+- [x] T001 Validate seed and establish Git baseline.
+- [x] T002 Initialize official Spec Kit and plan local milestones.
+
+## P1: Local catalog
+
+- [ ] T003 Add compatible storage for tags, editable profiles and coverage.
+- [ ] T004 Add accessible import, catalog, coverage editor and HTML/JSON exports.
+- [ ] T005 Validate P1 with synthetic assets.
+
+## P2: Interactive capture
+
+- [ ] T006 Add native source selection, preview, masking, cancel and approval.
+- [ ] T007 Validate the draft lifecycle using a local synthetic page.
+
+## P3: Review and portability
+
+- [ ] T008 Implement comparison, hash grouping and ZIP export.
+- [ ] T009 Validate offline extraction and restoration of viewable reports.
+
+## P4: Operator pilot
+
+- [ ] T010 Prepare Wassenger authorization and walkthrough checklist.
+- [ ] T011 Conduct authorized human-led Wassenger pilot.
+- [ ] T012 Review and approve separate Respond.io and WATI.io pilots in sequence.
