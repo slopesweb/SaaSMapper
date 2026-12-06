@@ -3,3 +3,8 @@
 ## 0.1.0
 
 - Initial offline visual catalog seed, operator guide, project constitution, profile placeholders and Codex kickoff instructions.
+
+## 0.2.0
+
+- P1: Add the local catalog console with configurable brand, approved import,
+  tags, profile editing, coverage, and HTML/JSON reports.

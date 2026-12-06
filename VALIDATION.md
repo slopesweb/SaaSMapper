@@ -10,3 +10,10 @@ locally with a dedicated implementation worktree. Specify CLI 1.4.6 matched
 the official annotated tag's commit
 `0595db95189247d4b8fc913c3a9acb2346d15fd1`. The Codex integration was initialized
 and the approved constitution was copied to Spec Kit memory.
+
+## P1
+
+`npm test`: 2 passed. `node scripts/browser-check.mjs` with Playwright
+1.65.2 and sandboxed Chromium passed the synthetic 400 px viewport walkthrough,
+keyboard skip link, profile and coverage edit, approval gate, tag filtering,
+HTML/JSON retrieval and browser request origin checks.

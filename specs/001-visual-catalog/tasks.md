@@ -7,9 +7,9 @@
 
 ## P1: Local catalog
 
-- [ ] T003 Add compatible storage for tags, editable profiles and coverage.
-- [ ] T004 Add accessible import, catalog, coverage editor and HTML/JSON exports.
-- [ ] T005 Validate P1 with synthetic assets.
+- [x] T003 Add compatible storage for tags, editable profiles and coverage.
+- [x] T004 Add accessible import, catalog, coverage editor and HTML/JSON exports.
+- [x] T005 Validate P1 with synthetic assets.
 
 ## P2: Interactive capture
 
