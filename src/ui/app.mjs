@@ -1,3 +1,4 @@
+import { captureFrame, redact } from './capture.mjs';
 import { messages as t } from './messages.mjs';
 
 const $ = selector => document.querySelector(selector);
@@ -13,6 +14,7 @@ let current;
 let listing;
 let draftBlob;
 let previewUrl;
+let revision = 0;
 
 function announce(message) {
   $('#status').textContent = message;
@@ -135,6 +137,9 @@ async function refresh(id) {
 }
 
 function clearDraft() {
+  revision++;
+  $('#review').hidden = true;
+  $('#mask').reset();
   if (previewUrl) URL.revokeObjectURL(previewUrl);
   previewUrl = undefined;
   draftBlob = undefined;
@@ -144,7 +149,7 @@ function clearDraft() {
   draft.hidden = true;
 }
 
-async function showDraft(blob) {
+async function showDraft(blob, expected, replace = false) {
   if (!blob || !['image/png', 'image/jpeg'].includes(blob.type) || blob.size > 20 * 1024 * 1024) {
     throw new Error(t.invalidImage);
   }
@@ -157,13 +162,21 @@ async function showDraft(blob) {
     URL.revokeObjectURL(url);
     throw new Error(t.invalidImage);
   }
-  clearDraft();
+  if (expected !== revision) {
+    URL.revokeObjectURL(url);
+    return;
+  }
+  if (replace) URL.revokeObjectURL(previewUrl);
+  else clearDraft();
   draftBlob = blob;
   previewUrl = url;
   $('#preview').src = url;
   draft.hidden = false;
-  input('#draft').title.focus();
-  announce(t.draftReady);
+  $('#review').hidden = false;
+  $('#dimensions').textContent = t.dimensions(image.naturalWidth, image.naturalHeight);
+  draft.elements.approved.checked = false;
+  if (!replace) input('#draft').title.focus();
+  announce(replace ? t.masked : t.draftReady);
 }
 
 function encode(blob) {
@@ -203,7 +216,41 @@ settings.addEventListener('submit', run(async event => {
   announce(t.settingsSaved);
 }));
 $('#file').addEventListener('change', run(async event => {
-  if (event.target.files[0]) await showDraft(event.target.files[0]);
+  if (event.target.files[0]) await showDraft(event.target.files[0], ++revision);
+}));
+$('#capture').addEventListener('click', run(async event => {
+  const expected = ++revision;
+  const button = event.currentTarget;
+  if (!navigator.mediaDevices?.getDisplayMedia) throw new Error(t.captureUnavailable);
+  button.disabled = true;
+  try {
+    await showDraft(await captureFrame(), expected);
+  } catch (error) {
+    if (error.name !== 'NotAllowedError') throw error;
+    announce(t.captureCanceled);
+  } finally {
+    button.disabled = false;
+  }
+}));
+$('#paste').addEventListener('paste', run(async event => {
+  event.preventDefault();
+  await showDraft(event.clipboardData.files[0], ++revision);
+}));
+$('#mask').addEventListener('submit', run(async event => {
+  event.preventDefault();
+  const expected = ++revision;
+  const submit = event.submitter;
+  submit.disabled = true;
+  const save = draft.querySelector('[type=submit]');
+  save.disabled = true;
+  const values = Object.fromEntries([...new FormData(event.target)].map(([key, value]) => [key, Number(value)]));
+  try {
+    await showDraft(await redact(draftBlob, values), expected, true);
+  } finally {
+    submit.disabled = false;
+    save.disabled = false;
+    if (expected === revision) submit.focus();
+  }
 }));
 $('#cancel').addEventListener('click', () => {
   clearDraft();
@@ -214,6 +261,7 @@ draft.addEventListener('submit', run(async event => {
   event.preventDefault();
   const id = current;
   if (picker.value !== id || !draftBlob || !draft.elements.approved.checked) return;
+  const expected = revision;
   const submit = event.submitter;
   submit.disabled = true;
   const fields = new FormData(draft);
@@ -223,7 +271,7 @@ draft.addEventListener('submit', run(async event => {
       tags: fields.get('tags').split(',').map(tag => tag.trim()).filter(Boolean),
       image: await encode(draftBlob)
     });
-    clearDraft();
+    if (expected === revision) clearDraft();
     await load(picker.value);
     announce(t.saved);
   } finally {

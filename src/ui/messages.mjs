@@ -6,5 +6,9 @@ export const messages = {
   remove: 'Remove item', slug: 'Profile ID (lowercase letters, numbers and hyphens)',
   invalidSlug: 'Enter a valid profile ID.', existing: 'That profile already exists.',
   settingsSaved: 'Profile saved.', draftReady: 'Draft ready for review.', canceled: 'Draft discarded.',
+  dimensions: (width, height) => `Screenshot: ${width} × ${height} pixels`,
+  masked: 'Mask applied. Review and approve the updated screenshot.',
+  captureUnavailable: 'Screen capture is unavailable. Use a system screenshot and paste or import it.',
+  captureCanceled: 'No frame was captured.',
   saved: 'Screenshot stored locally.', invalidImage: 'Choose a decodable PNG or JPEG up to 20 MiB.'
 };

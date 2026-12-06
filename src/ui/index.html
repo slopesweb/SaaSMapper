@@ -17,10 +17,28 @@
     </div>
     <p id="status" role="status"></p>
     <section aria-labelledby="import">
-      <h2 id="import">Import screenshot</h2>
+      <h2 id="import">Import or capture a screenshot</h2>
+      <button id="capture" type="button">Capture from browser picker</button>
+      <label>Or paste a screenshot here <input id="paste" readonly inputmode="none" placeholder="Use your paste shortcut"></label>
       <label>Choose PNG or JPEG <input id="file" type="file" accept="image/png,image/jpeg"></label>
-      <form id="draft" hidden>
+      <div id="review" hidden>
         <img id="preview" alt="Screenshot draft">
+        <p id="dimensions"></p>
+        <form id="mask">
+          <fieldset>
+            <legend>Redact screenshot</legend>
+            <p>Enter a rectangle in pixels from the top-left corner. Apply each mask, then review the result.</p>
+            <div class="fields">
+              <label>Left <input name="x" type="number" required min="0" value="0"></label>
+              <label>Top <input name="y" type="number" required min="0" value="0"></label>
+              <label>Width <input name="width" type="number" required min="1"></label>
+              <label>Height <input name="height" type="number" required min="1"></label>
+              <button type="submit">Apply black mask</button>
+            </div>
+          </fieldset>
+        </form>
+      </div>
+      <form id="draft" hidden>
         <div class="fields">
           <label>Title <input name="title" required maxlength="200"></label>
           <label>Section <input name="section" required maxlength="200"></label>

@@ -8,3 +8,5 @@
 
 - P1: Add the local catalog console with configurable brand, approved import,
   tags, profile editing, coverage, and HTML/JSON reports.
+- P2: Add operator-triggered single-frame capture, clipboard input, local opaque
+  masks and explicit reapproval after editing.

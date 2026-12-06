@@ -17,3 +17,11 @@ and the approved constitution was copied to Spec Kit memory.
 1.65.2 and sandboxed Chromium passed the synthetic 400 px viewport walkthrough,
 keyboard skip link, profile and coverage edit, approval gate, tag filtering,
 HTML/JSON retrieval and browser request origin checks.
+
+## P2
+
+`npm test`: 2 passed. The sandboxed Chromium walkthrough exercised capture
+through the operator button with a synthetic MediaStream, checked that the
+track stopped, discarded a draft without storage, then checked that an opaque
+black mask replaced the selected pixels on disk and forced renewed approval.
+The native operating-system source chooser requires an interactive desktop.

@@ -13,8 +13,8 @@
 
 ## P2: Interactive capture
 
-- [ ] T006 Add native source selection, preview, masking, cancel and approval.
-- [ ] T007 Validate the draft lifecycle using a local synthetic page.
+- [x] T006 Add native source selection, preview, masking, cancel and approval.
+- [x] T007 Validate the draft lifecycle using a local synthetic page.
 
 ## P3: Review and portability
 

@@ -52,8 +52,50 @@ try {
   assert.match(await report.text(), /Synthetic limitation/);
   const manifest = await (await page.request.get(origin + '/api/profiles/synthetic/manifest.json')).json();
   assert.deepEqual(manifest.captures[0].tags, ['demo', 'fixture']);
+  await page.evaluate(() => {
+    // Supply a synthetic source after the button click; no native picker automation.
+    navigator.mediaDevices.getDisplayMedia = async () => {
+      const canvas = document.createElement('canvas');
+      canvas.width = canvas.height = 40;
+      const context = canvas.getContext('2d');
+      const stream = canvas.captureStream();
+      window.testTrack = stream.getVideoTracks()[0];
+      context.fillStyle = 'white';
+      context.fillRect(0, 0, 40, 40);
+      return stream;
+    };
+  });
+  await page.getByRole('button', {name: 'Capture from browser picker'}).click();
+  await page.getByText('Screenshot: 40 × 40 pixels').waitFor();
+  assert.equal(await page.evaluate(() => window.testTrack.readyState), 'ended');
+  await page.getByRole('button', {name: 'Cancel draft'}).click();
+  assert(await page.locator('#review').isHidden());
+  assert.equal((await (await page.request.get(origin + '/api/profiles/synthetic/manifest.json')).json()).captures.length, 1);
+
+  await page.getByRole('button', {name: 'Capture from browser picker'}).click();
+  await page.getByText('Screenshot: 40 × 40 pixels').waitFor();
+  await page.getByLabel('Title', {exact: true}).fill('Masked screenshot');
+  await page.getByLabel('Section', {exact: true}).fill('Overview');
+  await page.getByLabel('I approve storing this reviewed screenshot.').check();
+  await page.getByLabel('Width', {exact: true}).fill('10');
+  await page.getByLabel('Height', {exact: true}).fill('10');
+  await page.getByRole('button', {name: 'Apply black mask'}).click();
+  await page.getByText('Mask applied. Review and approve the updated screenshot.').waitFor();
+  assert.equal(await page.getByLabel('I approve storing this reviewed screenshot.').isChecked(), false);
+  await page.getByLabel('I approve storing this reviewed screenshot.').check();
+  await page.getByRole('button', {name: 'Save screenshot'}).click();
+  await page.getByText('Screenshot stored locally.').waitFor();
+  const pixels = await page.evaluate(async () => {
+    const {captures} = await (await fetch('/api/profiles/synthetic/manifest.json')).json();
+    const blob = await (await fetch('/api/profiles/synthetic/' + captures.at(-1).file)).blob();
+    const bitmap = await createImageBitmap(blob);
+    const context = new OffscreenCanvas(40, 40).getContext('2d');
+    context.drawImage(bitmap, 0, 0);
+    return [Array.from(context.getImageData(0, 0, 1, 1).data), Array.from(context.getImageData(20, 20, 1, 1).data)];
+  });
+  assert.deepEqual(pixels, [[0, 0, 0, 255], [255, 255, 255, 255]]);
   assert(requests.every(url => url.startsWith(origin) || url.startsWith('blob:')));
-  console.log('P1 browser checks passed');
+  console.log('P1 and P2 browser checks passed');
 } finally {
   await browser.close();
   await new Promise(resolve => server.close(resolve));
