@@ -17,3 +17,17 @@ export const messages = {
   noDuplicates: 'No matching hashes.',
   saved: 'Screenshot stored locally.', invalidImage: 'Choose a decodable PNG or JPEG up to 20 MiB.'
 };
+
+Object.assign(messages, {
+  projectId: 'Project ID (lowercase letters, numbers and hyphens)',
+  projectName: 'Project name', projectSaved: 'Project saved.',
+  importId: 'This profile ID is in use. Enter an ID for the imported copy.',
+  restoreId: 'ID for the restored project', restored: 'Project restored.',
+  defaultProject: 'Default', profiles: 'Profiles', screenshots: 'Screenshots',
+  uniqueImages: 'Unique images', sessions: 'Sessions', sessionName: 'Session name',
+  sessionClosed: 'Closed for new captures', noSession: 'No session', allSessions: 'All sessions', all: 'All',
+  unspecified: 'Unspecified', desktop: 'Desktop', tablet: 'Tablet', mobile: 'Mobile',
+  viewport: 'Viewport', 'full-page': 'Full page', feature: 'Feature',
+  annotated: 'Annotation applied. Review and approve the updated screenshot.',
+  invalidFile: 'The file is missing or too large.'
+});

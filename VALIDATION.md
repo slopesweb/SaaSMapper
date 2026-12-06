@@ -54,3 +54,19 @@ release files other than itself.
 - No pilot or remote publication was performed. The next action is human scope
   approval for Wassenger. GitHub creation/push separately requires owner, name,
   availability and authorization.
+
+## Production feature validation
+
+- On Node.js 22.23.1, the untouched v0.2.0 baseline passed all 5 tests. Its
+  release tag and main ref were verified in the private GitHub repository.
+- The 1.0.0 Node.js suite passed 10 tests. It covers legacy default storage,
+  project isolation, local approval and origin checks, closed sessions, profile
+  validation, coverage matrices, deterministic reports, integrity rejection and
+  recovery into a new project without overwriting another project.
+- The production browser walkthrough used Playwright 1.65.2, sandboxed Chromium
+  and a synthetic full-page screenshot. It exercised profile metadata, logo,
+  taxonomy, session classification, annotation, reapproval, search, filters,
+  localized Markdown, matrix, backup/restore, locality, language and theme.
+- Responsive checks passed at 320, 400, 768 and 1440 px. axe-core 4.14.1 found
+  zero violations for the tested WCAG 2.0 A/AA and 2.1 AA rules in both themes.
+  Native picker behavior and manual screen-reader validation remain human checks.

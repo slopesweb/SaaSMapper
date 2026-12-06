@@ -14,3 +14,15 @@
   reproducible offline ZIP export with image integrity checks.
 - P4 preparation: Document Wassenger authorization, manual walkthrough and
   approval gates before moving to the subsequent providers.
+
+## 1.0.0
+
+- Add isolated projects, project dashboards, reusable platform templates and
+  named capture sessions with open/closed state.
+- Classify screenshots by device, extent, module, feature and category. Add
+  text annotations, searchable history and combinable filters.
+- Add cross-platform coverage matrices, Markdown and localized offline reports.
+- Add project backup and validated restore into a new project, configurable
+  workspace storage and shared image blobs on filesystems with hardlinks.
+- Add pt-BR and en-US console localization, persistent theme preferences,
+  distribution guides and synthetic end-to-end release checks.

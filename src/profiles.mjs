@@ -1,25 +1,77 @@
 import { mkdir, readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { label, profilePath, writeAtomic } from './catalog.mjs';
+import { imageType, label, profilePath, writeAtomic } from './catalog.mjs';
 
 const defaults = fileURLToPath(new URL('../profiles/', import.meta.url));
 export const statuses = ['pending', 'captured', 'skipped', 'unavailable'];
+export const taxonomy = ['modules', 'categories'];
+
+function optional(value = '', max = 2000) {
+  if (typeof value !== 'string' || value.length > max) throw new Error('Invalid profile text');
+  return value.trim();
+}
+
+function website(value) {
+  const text = optional(value);
+  if (!text) return '';
+  const url = new URL(text);
+  if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password) throw new Error('Use an HTTP or HTTPS website');
+  return url.href;
+}
+
+export function logoBytes(logo) {
+  if (!logo) return null;
+  if (typeof logo !== 'string' || logo.length > 700000) throw new Error('Logo is too large');
+  const bytes = Buffer.from(logo, 'base64');
+  if (bytes.toString('base64') !== logo || bytes.length > 512 * 1024) throw new Error('Invalid logo');
+  const ext = imageType(bytes);
+  return {bytes, type: ext === 'png' ? 'image/png' : 'image/jpeg'};
+}
+
+function list(values = [], convert) {
+  if (!Array.isArray(values) || values.length > 1000) throw new Error('Invalid profile list');
+  return values.map(convert);
+}
+
+export function validateProfile(id, input) {
+  const checklist = list(input.checklist, item => {
+    if (!statuses.includes(item.status)) throw new Error('Invalid coverage status');
+    const note = optional(item.note, 200);
+    if (['skipped', 'unavailable'].includes(item.status) && !note) throw new Error('Add a reason for skipped or unavailable coverage');
+    return {label: label(item.label), status: item.status, note};
+  });
+  const sessions = list(input.sessions, session => {
+    profilePath('.', session.id);
+    if (typeof session.createdAt !== 'string' || !Number.isFinite(Date.parse(session.createdAt))) throw new Error('Invalid session timestamp');
+    const closedAt = session.closedAt ?? '';
+    if (closedAt && (typeof closedAt !== 'string' || !Number.isFinite(Date.parse(closedAt)) ||
+        Date.parse(closedAt) < Date.parse(session.createdAt))) throw new Error('Invalid session closure');
+    return {id: session.id, name: label(session.name), createdAt: new Date(session.createdAt).toISOString(),
+      closedAt: closedAt ? new Date(closedAt).toISOString() : ''};
+  });
+  if (new Set(sessions.map(session => session.id)).size !== sessions.length) throw new Error('Duplicate session ID');
+  logoBytes(input.logo);
+  return {
+    id, name: label(input.name), website: website(input.website), logo: input.logo || '',
+    environment: optional(input.environment), documentation: optional(input.documentation, 10000),
+    ...Object.fromEntries(taxonomy.map(key => [key, [...new Set(list(input[key], label))]])),
+    checklist, sessions
+  };
+}
 
 export async function profile(root, id) {
   const dir = profilePath(root, id);
   for (const path of [join(dir, 'profile.json'), join(defaults, id + '.json')]) {
     try {
       const data = JSON.parse(await readFile(path, 'utf8'));
-      if (data.id !== id || typeof data.name !== 'string' || !Array.isArray(data.checklist)) {
-        throw new Error('Invalid profile configuration');
-      }
-      return data;
+      if (data.id !== id) throw new Error('Invalid profile configuration');
+      return validateProfile(id, data);
     } catch (error) {
       if (error.code !== 'ENOENT') throw error;
     }
   }
-  return {id, name: id, checklist: []};
+  return validateProfile(id, {name: id});
 }
 
 export async function profiles(root) {
@@ -36,15 +88,13 @@ export async function profiles(root) {
 
 export async function saveProfile(root, id, input) {
   const dir = profilePath(root, id);
-  if (!Array.isArray(input.checklist) || input.checklist.length > 100) throw new Error('Invalid checklist');
-  const checklist = input.checklist.map(item => {
-    if (!statuses.includes(item.status)) throw new Error('Invalid coverage status');
-    const note = item.note === '' ? '' : label(item.note);
-    if (['skipped', 'unavailable'].includes(item.status) && !note) throw new Error('Add a reason for skipped or unavailable coverage');
-    return {label: label(item.label), status: item.status, note};
-  });
-  const data = {id, name: label(input.name), checklist};
+  const data = validateProfile(id, {...await profile(root, id), ...input});
   await mkdir(dir, {recursive: true, mode: 0o700});
   await writeAtomic(join(dir, 'profile.json'), JSON.stringify(data, null, 2) + '\n');
   return data;
+}
+
+export function profileTemplate(data) {
+  const {sessions, ...definition} = data;
+  return {version: 1, ...definition};
 }

@@ -6,7 +6,7 @@ h1, h2, h3, p { overflow-wrap: anywhere; margin: 0 0 .65rem; }
 nav, .toolbar, .fields { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem 1rem; }
 main { max-width: 70rem; margin: auto; padding: 1.5rem 1rem 3rem; }
 section { background: white; border: 1px solid #cadbe2; border-radius: .75rem; padding: clamp(1rem, 3vw, 1.75rem); margin: 1rem 0; }
-label { display: grid; gap: .2rem; }
+label { display: grid; grid-template-columns: minmax(0, 1fr); gap: .2rem; }
 .check { display: flex; align-items: center; margin: 1rem 0; }
 input, select, button { font: inherit; max-width: 100%; box-sizing: border-box; min-height: 2.5rem; border: 1px solid #627b8a; border-radius: .35rem; padding: .3rem .55rem; }
 input[type=checkbox] { min-height: auto; width: 1.2rem; height: 1.2rem; }
@@ -27,3 +27,18 @@ article, fieldset { min-width: 0; margin: .5rem 0; padding: .75rem; border: 1px 
 #comparison select { width: 100%; min-width: 0; }
 #comparison img { margin-top: .5rem; }
 summary { overflow-wrap: anywhere; cursor: pointer; }
+:root[data-theme=dark] { color-scheme: dark; color: #eef5f7; background: #10202b; }
+[data-theme=dark] section, [data-theme=dark] article, [data-theme=dark] fieldset { background: #182d3a; border-color: #526878; }
+[data-theme=dark] #status, [data-theme=dark] .skip { background: #10202b; }
+[data-theme=dark] a { color: #a4e7dd; }
+[data-theme=dark] button { background: #26746d; }
+[data-theme=dark] :focus-visible { outline-color: #ffd482; }
+textarea { font: inherit; min-height: 4rem; max-width: 100%; box-sizing: border-box; border: 1px solid #627b8a; border-radius: .35rem; padding: .4rem; }
+.toolbar { margin-block: .5rem; }
+#profile-logo { max-width: 8rem; max-height: 4rem; }
+.statistics { display: flex; flex-wrap: wrap; gap: 1rem 2rem; }
+.statistics dd { margin: 0; font-size: 1.5rem; font-weight: 700; }
+#matrix { overflow: auto; }
+#matrix th, #matrix td { padding: .6rem; text-align: start; border-bottom: 1px solid #627b8a; }
+#sessions { display: grid; gap: .5rem; margin-bottom: .5rem; }
+.fields > *, .toolbar > * { min-width: 0; max-width: 100%; }

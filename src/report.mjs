@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { crc32 } from 'node:zlib';
 import { escape, manifest, profilePath, render } from './catalog.mjs';
+import { reportLanguage } from './report-language.mjs';
 import { profiles, statuses } from './profiles.mjs';
 
 export async function review(root) {
@@ -23,21 +24,63 @@ export function duplicateGroups(entries) {
   return [...groups].filter(([, captures]) => captures.length > 1);
 }
 
-function index(brand, entries) {
+export function coverageMatrix(entries) {
+  const features = new Map();
+  for (const {profile} of entries) {
+    for (const item of profile.checklist) {
+      const key = item.label.normalize('NFC').toLocaleLowerCase('en-US');
+      if (!features.has(key)) features.set(key, {label: item.label, cells: Object.create(null)});
+      const cells = features.get(key).cells;
+      (cells[profile.id] ??= []).push({status: item.status, note: item.note});
+    }
+  }
+  return [...features.values()];
+}
+
+const md = value => String(value).replace(/[&<>]/g, char => escape(char))
+  .replace(/[\\`*_{}\[\]()#+.!|~-]/g, '\\$&').replace(/[\r\n]+/g, ' ');
+
+export function markdownReport(brand, entries, language) {
+  const copy = reportLanguage(language);
+  const columns = entries.map(({profile}) => profile);
+  const row = values => '| ' + values.map(md).join(' | ') + ' |';
+  const matrix = coverageMatrix(entries).map(({label, cells}) => row([
+    label, ...columns.map(profile => cells[profile.id]?.map(item => item.note ? `${copy[item.status]}: ${item.note}` : copy[item.status]).join('; ') ?? '—')
+  ]));
+  const sections = entries.flatMap(({profile, data}) => [
+    '## ' + md(profile.name),
+    profile.documentation ? md(profile.documentation) : '',
+    ...data.captures.map(capture => '- ' + [capture.title, capture.section, capture.feature,
+      copy[capture.device], copy[capture.extent], capture.capturedAt, capture.sha256].filter(Boolean).map(md).join(' · '))
+  ]);
+  return [
+    '# ' + md(brand), '', '## ' + copy.coverage, '',
+    row([copy.feature, ...columns.map(profile => profile.name)]),
+    '| ' + columns.map(() => '---').concat('---').join(' | ') + ' |',
+    ...matrix, '', ...sections, ''
+  ].join('\n');
+}
+
+function index(brand, entries, language) {
+  const copy = reportLanguage(language);
   const rows = entries.map(({profile, data}) => {
     const counts = statuses.map(status => profile.checklist.filter(item => item.status === status).length);
     const cells = [data.captures.length, ...counts].map(value => `<td>${value}</td>`).join('');
     return `<tr><th scope="row"><a href="profiles/${profile.id}/index.html">${escape(profile.name)}</a></th>${cells}</tr>`;
   }).join('');
   const names = new Map(entries.map(({profile}) => [profile.id, profile.name]));
+  const matrix = coverageMatrix(entries).map(({label, cells}) =>
+    `<tr><th scope="row">${escape(label)}</th>${entries.map(({profile}) => `<td>${cells[profile.id]?.map(item => escape(item.note ? `${copy[item.status]}: ${item.note}` : copy[item.status])).join('<br>') ?? '—'}</td>`).join('')}</tr>`
+  ).join('');
+  const columns = entries.map(({profile}) => `<th scope="col">${escape(profile.name)}</th>`).join('');
   const duplicates = duplicateGroups(entries).map(([hash, captures]) => {
     const labels = captures.map(c => `<li>${escape(names.get(c.profile))} · ${escape(c.title)}</li>`).join('');
     return `<li><code>${escape(hash)}</code><ul>${labels}</ul></li>`;
   }).join('');
-  return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'"><title>${escape(brand)}</title><style>body{font:16px system-ui;max-width:70rem;margin:2rem auto;padding:0 1rem}td,th{padding:.5rem;text-align:start}code{overflow-wrap:anywhere}.table{overflow:auto}</style><main><h1>${escape(brand)}</h1><h2>Operator-defined coverage</h2><div class="table" role="region" aria-label="Coverage totals" tabindex="0"><table><thead><tr><th scope="col">Profile</th><th scope="col">Screenshots</th><th scope="col">Pending</th><th scope="col">Captured</th><th scope="col">Skipped</th><th scope="col">Unavailable</th></tr></thead><tbody>${rows}</tbody></table></div><h2>Identical screenshots (SHA-256)</h2>${duplicates ? `<ul>${duplicates}</ul>` : '<p>No matching hashes.</p>'}</main></html>`;
+  return `<!doctype html><html lang="${copy.lang}"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'"><title>${escape(brand)}</title><style>body{font:16px system-ui;max-width:70rem;margin:2rem auto;padding:0 1rem}td,th{padding:.5rem;text-align:start}code{overflow-wrap:anywhere}.table{overflow:auto}</style><main><h1>${escape(brand)}</h1><h2>${copy.coverage}</h2><div class="table" role="region" aria-label="${copy.coverage}" tabindex="0"><table><thead><tr><th scope="col">${copy.profile}</th><th scope="col">${copy.screenshots}</th><th scope="col">${copy.pending}</th><th scope="col">${copy.captured}</th><th scope="col">${copy.skipped}</th><th scope="col">${copy.unavailable}</th></tr></thead><tbody>${rows}</tbody></table></div><h2>${copy.matrix}</h2><div class="table" role="region" aria-label="${copy.matrix}" tabindex="0"><table><thead><tr><th scope="col">${copy.feature}</th>${columns}</tr></thead><tbody>${matrix}</tbody></table></div><h2>${copy.duplicates}</h2>${duplicates ? `<ul>${duplicates}</ul>` : `<p>${copy.noDuplicates}</p>`}</main></html>`;
 }
 
-export async function portableReport(root, brand) {
+export async function portableReport(root, brand, language) {
   const entries = await review(root);
   const files = new Map();
   let size = 0;
@@ -47,11 +90,12 @@ export async function portableReport(root, brand) {
     if (size > 128 * 1024 * 1024 || files.size >= 10000) throw new Error('Report exceeds the local ZIP limit');
     files.set(name, bytes);
   }
-  add('index.html', index(brand, entries));
+  add('index.html', index(brand, entries, language));
+  add('report.md', markdownReport(brand, entries, language));
   for (const {profile, data} of entries) {
     const prefix = `profiles/${profile.id}/`;
     // Keep each per-profile manifest valid relative to its own directory.
-    add(prefix + 'index.html', render(data, {brand, profile}));
+    add(prefix + 'index.html', render(data, {brand, profile, language}));
     add(prefix + 'manifest.json', JSON.stringify(data, null, 2) + '\n');
     add(prefix + 'profile.json', JSON.stringify(profile, null, 2) + '\n');
     for (const capture of data.captures) {

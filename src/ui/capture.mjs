@@ -37,22 +37,44 @@ export async function captureFrame() {
   }
 }
 
-export async function redact(blob, {x, y, width, height}) {
+async function edit(blob, draw) {
   const image = await createImageBitmap(blob);
   try {
-    if (![x, y, width, height].every(Number.isSafeInteger) || x < 0 || y < 0 ||
-        width < 1 || height < 1 || x + width > image.width || y + height > image.height) {
-      throw new Error('The mask must fit inside the screenshot.');
-    }
     const canvas = document.createElement('canvas');
     canvas.width = image.width;
     canvas.height = image.height;
     const context = canvas.getContext('2d');
     context.drawImage(image, 0, 0);
-    context.fillStyle = '#000';
-    context.fillRect(x, y, width, height);
+    draw(context, image);
     return png(canvas);
   } finally {
     image.close();
   }
+}
+
+export function redact(blob, {x, y, width, height}) {
+  return edit(blob, (context, image) => {
+    if (![x, y, width, height].every(Number.isSafeInteger) || x < 0 || y < 0 ||
+        width < 1 || height < 1 || x + width > image.width || y + height > image.height) {
+      throw new Error('The mask must fit inside the screenshot.');
+    }
+    context.fillStyle = '#000';
+    context.fillRect(x, y, width, height);
+  });
+}
+
+export function annotate(blob, {x, y, text}) {
+  return edit(blob, (context, image) => {
+    const width = image.width - x;
+    const height = Math.min(image.height - y, 24);
+    if (![x, y].every(Number.isSafeInteger) || x < 0 || y < 0 || width < 24 || height < 12 || !text) {
+      throw new Error('The annotation must fit inside the screenshot.');
+    }
+    context.font = `${Math.min(16, height - 4)}px system-ui`;
+    context.fillStyle = '#172033';
+    context.fillRect(x, y, Math.min(width, context.measureText(text).width + 10), height);
+    context.fillStyle = '#fff';
+    context.textBaseline = 'middle';
+    context.fillText(text, x + 5, y + height / 2, width - 10);
+  });
 }

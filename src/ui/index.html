@@ -9,13 +9,28 @@
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header><h1 id="brand">Visual Catalog</h1><nav aria-label="Catalog sections"><a href="#import">Import</a><a href="#library">Library</a><a href="#coverage">Coverage</a><a href="#comparison">Compare</a></nav></header>
+  <header><h1 id="brand">Visual Catalog</h1><nav aria-label="Catalog sections"><a href="#dashboard">Dashboard</a><a href="#import">Import</a><a href="#library">Library</a><a href="#coverage">Coverage</a><a href="#comparison">Compare</a></nav></header>
   <main id="main">
+    <div class="toolbar">
+      <label>Project <select id="project"></select></label>
+      <button id="new-project" type="button">New project</button>
+      <button id="rename-project" type="button">Rename project</button>
+      <label>Language <select id="language"><option value="en-US">English (US)</option><option value="pt-BR">Português (Brasil)</option></select></label>
+      <label>Theme <select id="theme"><option value="light">Light</option><option value="dark">Dark</option></select></label>
+    </div>
     <div class="toolbar">
       <label>Profile <select id="profile"></select></label>
       <button id="new-profile" type="button">New profile</button>
     </div>
     <p id="status" role="status"></p>
+    <section aria-labelledby="dashboard">
+      <h2 id="dashboard">Project dashboard</h2>
+      <dl id="statistics" class="statistics"></dl>
+      <div class="toolbar">
+        <a id="backup" download="saasmapper-backup.json">Download project backup</a>
+        <label>Restore backup to a new project <input id="restore" type="file" accept=".json,application/json"></label>
+      </div>
+    </section>
     <section aria-labelledby="import">
       <h2 id="import">Import or capture a screenshot</h2>
       <button id="capture" type="button">Capture from browser picker</button>
@@ -37,11 +52,27 @@
             </div>
           </fieldset>
         </form>
+        <form id="annotation">
+          <fieldset>
+            <legend>Annotate screenshot</legend>
+            <div class="fields">
+              <label>Annotation left <input name="x" type="number" min="0" required value="0"></label>
+              <label>Annotation top <input name="y" type="number" min="0" required value="0"></label>
+              <label>Annotation text <input name="text" maxlength="200" required></label>
+              <button type="submit">Apply annotation</button>
+            </div>
+          </fieldset>
+        </form>
       </div>
       <form id="draft" hidden>
         <div class="fields">
           <label>Title <input name="title" required maxlength="200"></label>
-          <label>Section <input name="section" required maxlength="200"></label>
+          <label>Section <input name="section" list="modules" required maxlength="200"></label>
+          <label>Feature <input name="feature" list="features" maxlength="200"></label>
+          <label>Category <input name="category" list="categories" maxlength="200"></label>
+          <label>Capture session <select name="session" id="capture-session"></select></label>
+          <label>Device <select name="device" id="capture-device"></select></label>
+          <label>Capture extent <select name="extent" id="capture-extent"></select></label>
           <label>Tags (comma-separated) <input name="tags" maxlength="1000"></label>
         </div>
         <label class="check"><input name="approved" type="checkbox" required> I approve storing this reviewed screenshot.</label>
@@ -51,6 +82,10 @@
     <section aria-labelledby="library">
       <h2 id="library">Screenshot library</h2>
       <div class="toolbar">
+        <label>Search screenshots <input id="search" type="search"></label>
+        <label>Filter by session <select id="filter-session"></select></label>
+        <label>Filter by device <select id="filter-device"></select></label>
+        <label>Filter by extent <select id="filter-extent"></select></label>
         <label>Filter by tag <select id="filter"></select></label>
         <a id="html">Open HTML report</a>
         <a id="json" download="manifest.json">Download JSON</a>
@@ -59,10 +94,30 @@
     </section>
     <section aria-labelledby="coverage">
       <h2 id="coverage">Profile and coverage</h2>
+      <img id="profile-logo" alt="" hidden>
+      <div class="toolbar">
+        <a id="profile-export" download="profile.json">Export profile template</a>
+        <label>Import profile template <input id="profile-import" type="file" accept=".json,application/json"></label>
+      </div>
       <p>Coverage reflects the operator’s checklist.</p>
       <p id="counts"></p>
       <form id="settings">
         <label>Profile name <input name="name" required maxlength="200"></label>
+        <div class="fields">
+          <label>Official website <input name="website" type="url" maxlength="2000"></label>
+          <label>Environment description <textarea name="environment" maxlength="2000"></textarea></label>
+          <label>Documentation <textarea name="documentation" maxlength="10000"></textarea></label>
+          <label>Modules (one per line) <textarea name="modules"></textarea></label>
+          <label>Categories (one per line) <textarea name="categories"></textarea></label>
+          <label>Local logo (PNG or JPEG) <input name="logo" type="file" accept="image/png,image/jpeg"></label>
+          <label class="check"><input name="removeLogo" type="checkbox"> Remove current logo</label>
+        </div>
+        <datalist id="modules"></datalist><datalist id="features"></datalist><datalist id="categories"></datalist>
+        <fieldset>
+          <legend>Capture sessions</legend>
+          <div id="sessions"></div>
+          <button id="new-session" type="button">Add capture session</button>
+        </fieldset>
         <div id="items"></div>
         <div class="toolbar"><button id="add-item" type="button">Add checklist item</button><button type="submit">Save profile</button></div>
       </form>
@@ -71,13 +126,17 @@
       <h2 id="comparison">Compare screenshots</h2>
       <div class="toolbar">
         <button id="load-comparison" type="button">Load screenshots for comparison</button>
-        <a href="/api/report.zip" download>Download portable report ZIP</a>
+        <a id="report-md" download="report.md">Download Markdown report</a>
+        <a id="report-json" download="report.json">Download project JSON</a>
+        <a id="report-zip" href="/api/report.zip" download>Download portable report ZIP</a>
       </div>
       <div id="comparison-content" hidden>
         <div class="cards" id="comparison-panes"></div>
         <p id="match-result" aria-live="polite"></p>
         <h3>Identical screenshots</h3>
         <div id="duplicates"></div>
+        <h3>Cross-platform feature matrix</h3>
+        <div id="matrix" role="region" aria-label="Feature matrix" tabindex="0"></div>
       </div>
     </section>
   </main>

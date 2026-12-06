@@ -1,1 +1,11 @@
-{"id":"respond-io","name":"Respond.io","status":"unverified","checklist":[]}
+{
+  "id": "respond-io",
+  "name": "Respond.io",
+  "status": "unverified",
+  "checklist": [],
+  "environment": "Operator-authorized demo or test environment.",
+  "documentation": "Record the approved scope and define modules and features during the manual walkthrough.",
+  "modules": [],
+  "categories": [],
+  "website": "https://respond.io/"
+}
