@@ -8,3 +8,4 @@ node_modules/
 *.zip
 storage-state.json
 **/auth/
+saasmapper-backup*.json

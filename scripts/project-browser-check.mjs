@@ -93,6 +93,16 @@ try {
   await page.getByText('Project restored.').waitFor();
   assert.equal(await page.locator('#project').inputValue(), 'restored-project');
   assert.deepEqual(await (await page.request.get(origin + '/api/project/restored-project/report.json')).json(), scoped);
+  page.once('dialog', dialog => dialog.accept('fixture-copy'));
+  await page.getByLabel('Import profile template').setInputFiles({
+    name: 'profile.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(profile))
+  });
+  await page.getByText('Profile saved.').waitFor();
+  assert.equal(await page.locator('#profile').inputValue(), 'fixture-copy');
+  const copied = await (await page.request.get(origin + '/api/project/restored-project/profiles/fixture-copy')).json();
+  assert.equal(copied.profile.name, 'Synthetic Platform');
+  assert.deepEqual(copied.profile.sessions, []);
+  assert.deepEqual(copied.data.captures, []);
   const outside = await (await page.request.get(origin + '/api/profiles/' + profileId + '/manifest.json')).json();
   assert.deepEqual(outside.captures, []);
 

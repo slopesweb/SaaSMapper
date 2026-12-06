@@ -31,3 +31,22 @@ flowchart TD
 The loopback console assumes a trusted workstation user. A scope or checklist
 entry conveys the operator's assertion about coverage. The report compares
 hashes for equality and displays images for human visual review.
+
+## Projects and recovery
+
+The configured workspace root also stores the default project for compatibility
+with v0.2.0. Other projects use `.projects/<id>/` and contain their own profiles.
+Only committed project directories appear in the project picker. Restore first
+builds a validated project in a private staging directory, then renames it into
+place. A conflicting project ID cannot replace its destination.
+
+New captures share SHA-256 image blobs within the project on filesystems with
+hardlink support. Per-profile paths and version 1 manifests remain compatible
+with earlier CLI reports; existing files are read in place. On other
+filesystems, the service falls back to private profile-local files. Backup
+deduplicates at the bundle level, and offline ZIP restores each profile's
+relative image paths.
+
+Profile settings store typed metadata, sessions, approved coverage and optional
+local logos. Portable profile templates omit sessions. Captures extend version
+1 records with session, taxonomy, device, extent and annotation fields.

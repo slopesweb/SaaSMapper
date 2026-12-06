@@ -1,0 +1,65 @@
+# Operator guide
+
+## Projects, profiles, and sessions
+
+Projects isolate captures, profile settings, coverage, and reports. Create and
+rename projects in the toolbar. Use separate project IDs for different review
+scopes. IDs use lowercase letters, digits and hyphens.
+
+A profile represents one platform within a project. Set its name and optional
+local PNG/JPEG logo, official website, environment description, modules,
+categories and documentation. The website is stored as text; the console never
+opens it on your behalf. Profiles for Wassenger, Respond.io and WATI.io supply
+starter metadata and empty checklists. Add further profiles using the same
+editor. Windows reserves IDs such as `con`, `nul` or `com1`.
+
+Name a session for a batch of related images and save the profile. Choose the
+session when approving a capture. Check **Closed for new captures** to keep its
+history while excluding it from the new capture form; uncheck it to reopen.
+The dashboard counts profiles, capture records, unique images and sessions.
+
+## Reviewing and describing images
+
+1. Navigate manually in an authorized demo environment using synthetic records.
+2. Use the native browser picker, paste a screenshot into the paste field, or
+   import a PNG/JPEG. The browser picker returns one frame and stops sharing.
+   Use the browser's full-page screenshot command for a full-page image.
+3. Apply an opaque rectangle with pixel coordinates from the top-left corner.
+   Apply all redactions before adding annotations. Use the annotation form to
+   place a text label at a pixel position. Each change clears the approval box.
+4. Set title, module or section, optional feature and category, device, extent,
+   session and tags. Check approval and save. Cancel discards the pending draft.
+5. Use the library to search titles, modules, features, categories, sessions,
+   tags, and annotation text. Filters combine with search.
+
+## Coverage, comparison, and reports
+
+Review coverage manually. Items can be pending, captured, skipped or
+unavailable. Skipped and unavailable items require a reason. The project feature
+matrix matches checklist labels across profiles using canonical Unicode text and
+case-insensitive comparison. A blank cell means the platform has no item with
+that label.
+
+Select left and right screenshots for human comparison. An identical SHA-256
+indicates equality of stored bytes. The ZIP contains per-profile HTML/JSON,
+image assets, Markdown and the matrix. HTML, Markdown, and ZIP report labels
+follow the console language. User-entered labels and content retain their own
+language.
+
+## Profile templates and project backups
+
+A profile template is JSON with `version: 1`, `id`, `name`, optional
+`website`, `logo` (base64 PNG/JPEG up to 512 KiB), `environment`,
+`documentation`, arrays of `modules` and `categories`, and a `checklist`
+of `{label, status, note}` objects. It excludes sessions and screenshot records.
+Use a unique ID when importing a template, especially when copying a bundled
+profile into another project.
+
+The backup is a versioned JSON bundle of one project. Back up each project
+individually. Restore to a fresh ID to inspect the result before switching to it.
+The console validates all metadata and hashes before publishing the restored
+project. Backup JSON is limited to 128 MiB. The portable ZIP is a reporting
+format and goes through extraction rather than the restore form.
+
+Store backups and reports on approved local storage. Never commit the workspace,
+backup, or any operator-derived export.
