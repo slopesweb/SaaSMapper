@@ -1,0 +1,10 @@
+workspace/
+node_modules/
+.env
+.env.*
+*.png
+*.jpg
+*.jpeg
+*.zip
+storage-state.json
+**/auth/
