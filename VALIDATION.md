@@ -70,3 +70,19 @@ release files other than itself.
 - Responsive checks passed at 320, 400, 768 and 1440 px. axe-core 4.14.1 found
   zero violations for the tested WCAG 2.0 A/AA and 2.1 AA rules in both themes.
   Native picker behavior and manual screen-reader validation remain human checks.
+
+## Production release evidence
+
+- A fresh extraction of the source ZIP on Linux passed `npm ci --ignore-scripts`,
+  `npm test`, `npm run build`, `npm audit --omit=dev` (0 vulnerabilities),
+  and a loopback startup smoke test using a separate storage directory.
+- Versioned archive paths and CRCs were inspected and relative documentation
+  links verified. The ZIP contains the tracked source tree; workspace,
+  credentials, browser sessions, screenshots and operator exports are excluded.
+- Windows and macOS installation instructions are documented. Fresh
+  installation was executed on Linux. OS picker and screen-reader behavior
+  still need hands-on checks on each supported desktop.
+- The private GitHub CI workflow was registered. Its hosted job skipped on the
+  release branch because the Actions allowance or overage block is unverified.
+  Local test/build/audit results do not establish hosted-runner execution.
+- No authenticated or live review was performed for any bundled provider.
