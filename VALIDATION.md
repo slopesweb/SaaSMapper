@@ -34,3 +34,23 @@ rejection of altered image bytes. The sandboxed Chromium run passed P1–P3,
 including synthetic clipboard paste, side-by-side comparison across profiles,
 `unzip -t`, byte comparison against the fixture and opening the extracted
 report and screenshot in an offline browser context.
+
+## Local release checkpoint 0.2.0
+
+Checks: `npm test`, browser regression with existing Playwright 1.65.2,
+Spec Kit prerequisites, Git whitespace, CLI import/build with a configurable
+brand, and `sha256sum -c SHA256SUMS`. The checksum manifest covers the tracked
+release files other than itself.
+
+- Validation used synthetic fixtures, sandboxed Chromium and loopback storage.
+  The native browser source picker and assistive technologies need human review.
+- The CLI checks format signatures and size. The console also decodes the
+  preview in the browser. The operator reviews content before approval.
+- Captures are capped at 20 MiB. Export assembles up to 128 MiB of file payloads
+  in memory and supports up to 10,000 entries.
+- An interrupted writer can leave a profile's `.capture-lock` directory.
+  Recover only after verifying all writers are stopped. Settings use atomic
+  replacement and assume one active editor per profile.
+- No pilot or remote publication was performed. The next action is human scope
+  approval for Wassenger. GitHub creation/push separately requires owner, name,
+  availability and authorization.

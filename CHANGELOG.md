@@ -12,3 +12,5 @@
   masks and explicit reapproval after editing.
 - P3: Add cross-profile comparison, exact hash grouping, coverage summary and
   reproducible offline ZIP export with image integrity checks.
+- P4 preparation: Document Wassenger authorization, manual walkthrough and
+  approval gates before moving to the subsequent providers.

@@ -23,6 +23,6 @@
 
 ## P4: Operator pilot
 
-- [ ] T010 Prepare Wassenger authorization and walkthrough checklist.
+- [x] T010 Prepare Wassenger authorization and walkthrough checklist.
 - [ ] T011 Conduct authorized human-led Wassenger pilot.
 - [ ] T012 Review and approve separate Respond.io and WATI.io pilots in sequence.

@@ -31,3 +31,32 @@ Abra `workspace/wassenger/index.html`. O resultado é local, com inventário JSO
 - P4: validar primeiro Wassenger, depois Respond.io e WATI.io, separadamente.
 
 Perfis iniciais são placeholders, não inventários verificados de funcionalidades.
+
+## Local catalog console
+
+From the implementation checkout, use Node.js 22.2+:
+
+```bash
+npm test
+npm run ui
+```
+
+Open the loopback address printed in the terminal (default
+`http://127.0.0.1:4317`). Use `SAASMAPPER_BRAND` to set the display name
+and `SAASMAPPER_PORT` to select a different port.
+
+Choose or create a profile. Import a reviewed PNG/JPEG, paste a screenshot,
+or explicitly open the capture picker from the console and select a tab.
+Review the preview, apply local black masks if needed, then approve storage.
+Screen source selection depends on the browser and desktop. A system screenshot
+can be pasted or imported in environments without a compatible picker.
+
+Use profile coverage to record checklist status and reasons. From Compare,
+select two screenshots for visual review or download the portable report.
+Extract the ZIP and open its `index.html` locally. Default storage is the ignored
+`workspace/` directory. The ZIP is limited to 128 MiB of files and 10,000 entries.
+
+The optional browser regression uses Playwright, Chromium and `unzip`.
+With Playwright installed separately and browser binaries available, run
+`SAASMAPPER_PLAYWRIGHT=/path/to/playwright/index.mjs node scripts/browser-check.mjs`.
+See [validation](VALIDATION.md) and the [Wassenger pilot checklist](docs/OPERATOR.md).
