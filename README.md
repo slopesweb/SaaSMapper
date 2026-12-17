@@ -1,14 +1,19 @@
 # SaaSMapper
 
-SaaSMapper is a local visual documentation and benchmarking application. It
-organizes operator-approved screenshots into projects, platforms, capture
-sessions, and manual feature coverage. The display brand is configurable.
+SaaSMapper is an offline workspace for documenting and comparing SaaS products.
+Organize screenshots by project and session, redact sensitive details before
+saving, and compare workflows side by side. Track feature coverage with
+checklists and share your findings as HTML reports, Markdown, JSON, or a
+portable ZIP.
+
+The app runs locally with no npm runtime dependencies. You choose what to
+capture and approve each image before it enters your library.
 
 ## Install and start
 
 1. Install a supported Node.js LTS release (Node.js 22.2 or later). Verify
    `node --version` and `npm --version`.
-2. Download the versioned ZIP and SHA-256 file from the private GitHub release.
+2. Download the versioned ZIP and SHA-256 file from [GitHub Releases](https://github.com/slopesweb/SaaSMapper/releases).
    Verify the ZIP hash before extracting it. See
    [platform-specific instructions](docs/INSTALLATION.md).
 3. Open a terminal in the extracted directory and run:
@@ -20,9 +25,7 @@ sessions, and manual feature coverage. The display brand is configurable.
 4. Open the address printed in the terminal, normally
    `http://127.0.0.1:4317`. Select English or Portuguese and a light or dark theme.
 
-The application has no npm runtime dependencies. The console, CLI, and
-generated report files work offline. Keep your operator data in a separate
-directory when upgrading.
+Keep your project data in a separate directory when upgrading.
 
 ## Document a platform
 
