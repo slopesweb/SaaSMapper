@@ -120,3 +120,10 @@ was unavailable. Existing release artifacts and tags are unchanged.
 GitHub Pages served the landing page, all six image elements and the two
 sample reports. The live Opal report showed a pending export review and
 Cove showed a skipped export review. GitHub identified the MIT license.
+
+## 2026-12-17 · Contact and reporting channels
+
+Verified the email, phone, WhatsApp and private reporting targets in both
+READMEs, the landing page and SECURITY.md. GitHub showed private reporting
+as enabled. The advisory form opened under the maintainer account.
+No messages or test advisories were sent.

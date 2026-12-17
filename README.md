@@ -58,6 +58,14 @@ The console binds to loopback. You navigate the product yourself and approve eve
 
 Reports and backups may include screenshots and metadata. Check them before sharing. Use project backups for recovery. A portable report ZIP is for reading. See the [security policy](SECURITY.md) and [storage model](docs/ARCHITECTURE.md).
 
+## Contact EXTUTIL
+
+For support or product questions, reach us in Brazil.
+
+[slopesweb@gmail.com](mailto:slopesweb@gmail.com) · [+55 (77) 99944-8117](tel:+5577999448117) · [WhatsApp](https://wa.me/5577999448117)
+
+[Report a vulnerability privately on GitHub](https://github.com/slopesweb/SaaSMapper/security/advisories/new). Keep security details out of public issues and WhatsApp. See our [security policy](SECURITY.md) for an email alternative.
+
 ## Develop and contribute
 
 ```sh

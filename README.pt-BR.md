@@ -34,4 +34,12 @@ No exemplo de [Opal](docs/assets/opal.png), falta conferir a exportação. Em [C
 
 Os dados ficam na pasta local `workspace/`. Defina `SAASMAPPER_STORAGE` para escolher outro local. Confira o conteúdo de relatórios e backups antes de compartilhá-los. Nunca publique informações de clientes em issues.
 
+## Contato da EXTUTIL
+
+Para suporte ou dúvidas sobre o produto, fale conosco no Brasil.
+
+[slopesweb@gmail.com](mailto:slopesweb@gmail.com) · [+55 (77) 99944-8117](tel:+5577999448117) · [WhatsApp](https://wa.me/5577999448117)
+
+[Relate uma vulnerabilidade em privado pelo GitHub](https://github.com/slopesweb/SaaSMapper/security/advisories/new). Evite divulgar detalhes em issues públicas ou pelo WhatsApp. A [política de segurança](SECURITY.md) explica como entrar em contato por e-mail.
+
 [Guia de uso em inglês](docs/USER_GUIDE.md) · [Segurança](SECURITY.md) · [Contribuições](CONTRIBUTING.md)

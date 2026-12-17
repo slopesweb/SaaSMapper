@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add official EXTUTIL support contacts and private vulnerability reporting links to the website, both READMEs and the security policy.
 - Publish the EXTUTIL identity, bilingual quick start, synthetic report examples, contributor and security guidance, issue forms and [versioning policy](docs/VERSIONING.md).
 - Adopt the MIT License for the current source tree.
 
