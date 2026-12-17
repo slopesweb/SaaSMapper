@@ -116,3 +116,7 @@ layout adjustments. The GIF illustrates the workflow. No customer data
 or live product accounts were used. The console browser suite was not
 rerun for this documentation change because the local Chromium executable
 was unavailable. Existing release artifacts and tags are unchanged.
+
+GitHub Pages served the landing page, all six image elements and the two
+sample reports. The live Opal report showed a pending export review and
+Cove showed a skipped export review. GitHub identified the MIT license.

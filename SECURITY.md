@@ -1,6 +1,6 @@
 # Security policy
 
-Report suspected vulnerabilities privately through [GitHub private vulnerability reporting](https://github.com/slopesweb/SaaSMapper/security/advisories/new). If the form is unavailable, open a public issue asking only for a private contact route. Keep all vulnerability details private.
+To request a private contact route, open a [GitHub issue](https://github.com/slopesweb/SaaSMapper/issues/new) titled “Private security contact requested”. Include no technical details. Wait for a repository maintainer to confirm a private channel before sharing any findings. Never post vulnerability details, credentials or reproduction steps in a public thread.
 
 Include the affected version or commit, operating system, Node.js version, expected behavior, impact and minimal reproduction with synthetic data. Never attach credentials, session state, live customer screenshots or project backups.
 

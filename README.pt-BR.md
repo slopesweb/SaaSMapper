@@ -2,7 +2,7 @@
 
 # SaaSMapper em português
 
-[English](README.md) · [Licença MIT](LICENSE) · [Versões](https://github.com/slopesweb/SaaSMapper/releases)
+[**Abrir demonstração**](https://slopesweb.github.io/SaaSMapper/) · [English](README.md) · [Licença MIT](LICENSE) · [Versões](https://github.com/slopesweb/SaaSMapper/releases)
 
 Compare a mesma tarefa em diferentes produtos SaaS. Organize capturas, oculte dados sensíveis e registre o que você conseguiu verificar. Os relatórios podem ser consultados offline.
 

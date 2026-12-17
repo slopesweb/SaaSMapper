@@ -6,7 +6,7 @@
 
 **Compare how different SaaS products handle the same task.** Collect screenshots you approve, hide sensitive details and record exactly what you reviewed. Share the result as a report that opens offline.
 
-[Português brasileiro](README.pt-BR.md) · [Installation](docs/INSTALLATION.md) · [Operator guide](docs/USER_GUIDE.md) · [Releases](https://github.com/slopesweb/SaaSMapper/releases) · [MIT](LICENSE)
+[**Explore the live demo**](https://slopesweb.github.io/SaaSMapper/) · [Português brasileiro](README.pt-BR.md) · [Installation](docs/INSTALLATION.md) · [Operator guide](docs/USER_GUIDE.md) · [Releases](https://github.com/slopesweb/SaaSMapper/releases) · [MIT](LICENSE)
 
 ## Start in three commands
 
@@ -38,7 +38,7 @@ Imagine comparing monthly revenue reports in two products. Which screens show th
 
 These are rendered previews of HTML reports generated from **fictional products**. Both reviews cover the dashboard. Opal’s export options are pending, while Cove’s were deliberately skipped. Neither result establishes whether exports are available.
 
-| [Opal report](docs/demo/profiles/opal/index.html) | [Cove report](docs/demo/profiles/cove/index.html) |
+| [Opal report](https://slopesweb.github.io/SaaSMapper/demo/profiles/opal/index.html) | [Cove report](https://slopesweb.github.io/SaaSMapper/demo/profiles/cove/index.html) |
 | --- | --- |
 | ![Opal report with export review pending](docs/assets/opal.png) | ![Cove report with export review skipped](docs/assets/cove.png) |
 
