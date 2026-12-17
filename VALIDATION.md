@@ -127,3 +127,18 @@ Verified the email, phone, WhatsApp and private reporting targets in both
 READMEs, the landing page and SECURITY.md. GitHub showed private reporting
 as enabled. The advisory form opened under the maintainer account.
 No messages or test advisories were sent.
+
+## 2026-12-17 · Project-scoped saved searches
+
+Base d619325 on main. Node.js 24.24.0 installed the locked project offline
+with npm ci --ignore-scripts --offline. npm test passed 13 tests and npm run
+build passed. New checks exercise loopback HTTP, restart persistence, project
+isolation, same-name conflicts, concurrent saves, invalid input, deletion,
+export exclusion and restoration with unavailable filters.
+
+A temporary simulated DOM connected to the real loopback server exercised
+saving, restoring, switching projects, translated controls and both cancel
+and confirm paths for deletion. The updated project browser script passed
+node --check. Playwright could not launch Chromium because its executable
+was absent. Real browser rendering, keyboard and viewport checks remain
+pending. All fixtures were synthetic.

@@ -32,6 +32,23 @@ The dashboard counts profiles, capture records, unique images and sessions.
 5. Use the library to search titles, modules, features, categories, sessions,
    tags, and annotation text. Filters combine with search.
 
+## Saved searches
+
+In **Screenshot library**, enter a query or choose filters. Expand **Saved
+searches**, enter a unique name (up to 80 characters) and select **Save
+current filters**. Only an explicit save stores your query. Avoid sensitive
+terms. The query limit for saved searches is 1,000 characters.
+
+Choose a name under **Project searches** and select **Restore search**.
+The query, session, device, extent and tag apply to the current profile.
+If a session or tag is unavailable, your existing filters stay in place.
+Switch to a matching profile and try again. **Delete search** asks for
+confirmation and leaves your current filters and screenshots intact.
+
+Saved searches live in the project's local `.searches.json` file. They
+survive restarts and stay out of shared reports, templates and project
+backups. A restored project starts with an empty search list.
+
 ## Coverage, comparison, and reports
 
 Review coverage manually. Items can be pending, captured, skipped or

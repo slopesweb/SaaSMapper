@@ -1,6 +1,11 @@
 import { messages as english } from './messages.mjs';
 
 const brazilian = {
+  invalidSearch: 'Confira o nome da busca e os filtros. Use até 1.000 caracteres na pesquisa.',
+  chooseSearch: 'Escolha uma busca', noSearches: 'Nenhuma busca salva',
+  searchSaved: 'Busca salva.', searchDeleted: 'Busca excluída.', searchRestored: 'Busca restaurada.',
+  searchUnavailable: 'Um filtro está indisponível neste perfil. Seus filtros foram mantidos.',
+  confirmDeleteSearch: name => `Excluir a busca salva “${name}”?`,
   pending: 'Pendente', captured: 'Capturado', skipped: 'Ignorado', unavailable: 'Indisponível',
   allTags: 'Todas as tags', empty: 'Nenhuma captura corresponde à seleção.',
   item: 'Item do checklist', label: 'Nome do item', status: 'Status da cobertura', note: 'Observação ou motivo',
@@ -31,6 +36,12 @@ const brazilian = {
 };
 
 const shell = {
+  'Saved searches': 'Buscas salvas',
+  'Search name': 'Nome da busca',
+  'Save current filters': 'Salvar filtros atuais',
+  'Project searches': 'Buscas do projeto',
+  'Restore search': 'Restaurar busca',
+  'Delete search': 'Excluir busca',
   'Skip to content': 'Pular para o conteúdo',
   'Catalog sections': 'Seções do catálogo',
   Dashboard: 'Painel',
@@ -115,6 +126,8 @@ const shell = {
 };
 
 const errors = {
+  'Search name already used': 'Já existe uma busca com esse nome neste projeto.',
+  'Search not found': 'Busca não encontrada.',
   'Local storage error': 'Erro no armazenamento local.',
   'Project already exists': 'Esse projeto já existe.',
   'Invalid project backup': 'Backup de projeto inválido.',

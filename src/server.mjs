@@ -1,3 +1,4 @@
+import { searches, changeSearches } from './searches.mjs';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { resolve, join } from 'node:path';
@@ -10,6 +11,7 @@ import { logoBytes, profile, profiles, profileTemplate, saveProfile } from './pr
 
 const assets = new Map([
   ['/', ['index.html', 'text/html']],
+  ['/library-searches.mjs', ['library-searches.mjs', 'text/javascript']],
   ['/app.mjs', ['app.mjs', 'text/javascript']],
   ['/capture.mjs', ['capture.mjs', 'text/javascript']],
   ['/locale.mjs', ['locale.mjs', 'text/javascript']],
@@ -67,6 +69,10 @@ export function catalogServer({root = storageRoot(), brand = 'Visual Catalog'} =
       const selected = await project(root, projectId);
       const localRoot = projectRoot(root, projectId);
       if (scope) path = '/api' + (scope[2] ?? '');
+      if (path === '/api/searches') {
+        if (request.method === 'GET') return send(await searches(localRoot));
+        if (request.method === 'POST') return send(await changeSearches(localRoot, await readJson(request, 16384)));
+      }
       if (request.method === 'POST' && path === '/api/project-settings') {
         const {name} = await readJson(request, 4096);
         return send(await renameProject(root, projectId, name));

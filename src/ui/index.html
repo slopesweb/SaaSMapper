@@ -90,6 +90,19 @@
         <a id="html">Open HTML report</a>
         <a id="json" download="manifest.json">Download JSON</a>
       </div>
+      <details id="saved-searches">
+        <summary>Saved searches</summary>
+        <form class="toolbar" id="save-search">
+          <label>Search name <input id="search-name" maxlength="80" required autocomplete="off"></label>
+          <button type="submit">Save current filters</button>
+        </form>
+        <div class="toolbar">
+          <label>Project searches <select id="search-list"></select></label>
+          <button id="restore-search" type="button" disabled>Restore search</button>
+          <button id="delete-search" type="button" disabled>Delete search</button>
+        </div>
+        <p id="search-status" role="status"></p>
+      </details>
       <div class="cards" id="cards"></div>
     </section>
     <section aria-labelledby="coverage">

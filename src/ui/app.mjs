@@ -1,3 +1,4 @@
+import { restoreFilters } from './library-searches.mjs';
 import { annotate, captureFrame, redact } from './capture.mjs';
 import { locale, translateShell, translateError, messages as t } from './locale.mjs';
 
@@ -251,12 +252,81 @@ function setProjectLinks() {
     $('#' + link).href = catalogUrl(path) + '?lang=' + locale();
   }
 }
+const searchControls = {
+  query: $('#search'), session: $('#filter-session'), device: $('#filter-device'),
+  extent: $('#filter-extent'), tag: filter
+};
+const searchList = $('#search-list');
+const searchName = $('#search-name');
+const searchStatus = $('#search-status');
+let savedSearches = [];
+let searchRequest = 0;
+
+function updateSearchButtons() {
+  $('#restore-search').disabled = $('#delete-search').disabled = !searchList.value;
+}
+
+function showSearches(selected = searchList.value) {
+  searchList.replaceChildren(option('', savedSearches.length ? t.chooseSearch : t.noSearches),
+    ...savedSearches.map(row => option(row.id, row.name)));
+  searchList.value = savedSearches.some(row => row.id === selected) ? selected : '';
+  updateSearchButtons();
+}
+
+async function syncSearches(body) {
+  const request = ++searchRequest;
+  try {
+    const rows = await api(catalogUrl('/searches'), body);
+    if (request !== searchRequest) return;
+    savedSearches = rows;
+    showSearches(body?.action === 'save' ? rows.at(-1).id : '');
+    if (body) {
+      if (body.action === 'save') searchName.value = '';
+      searchStatus.textContent = body.action === 'save' ? t.searchSaved : t.searchDeleted;
+      searchList.focus();
+    }
+  } catch (error) {
+    if (request === searchRequest) {
+      searchStatus.textContent = error.message === 'Invalid search' ? t.invalidSearch : translateError(error.message);
+    }
+  }
+}
+
+$('#save-search').addEventListener('submit', event => {
+  event.preventDefault();
+  const values = Object.entries(searchControls).map(([key, control]) => [key, control.value]);
+  syncSearches({action: 'save', name: searchName.value, ...Object.fromEntries(values)});
+});
+searchList.addEventListener('change', () => {
+  searchStatus.textContent = '';
+  updateSearchButtons();
+});
+$('#restore-search').addEventListener('click', () => {
+  const saved = savedSearches.find(row => row.id === searchList.value);
+  if (!saved || !listing || current !== picker.value || !restoreFilters(searchControls, saved)) {
+    searchStatus.textContent = t.searchUnavailable;
+    return;
+  }
+  renderCards();
+  searchStatus.textContent = t.searchRestored;
+});
+$('#delete-search').addEventListener('click', () => {
+  const saved = savedSearches.find(row => row.id === searchList.value);
+  if (saved && window.confirm(t.confirmDeleteSearch(saved.name))) {
+    syncSearches({action: 'delete', id: saved.id});
+  }
+});
+
 async function chooseProject(id) {
   projectId = id;
   projects.value = id;
   current = undefined;
   listing = undefined;
-  for (const selector of [filter, $('#search'), $('#filter-session'), $('#filter-device'), $('#filter-extent')]) selector.value = '';
+  for (const control of Object.values(searchControls)) control.value = '';
+  searchName.value = searchStatus.textContent = '';
+  savedSearches = [];
+  showSearches();
+  syncSearches();
   clearDraft();
   renderCards();
   $('#comparison-content').hidden = true;
@@ -605,6 +675,8 @@ $('#theme').addEventListener('change', () => {
 });
 $('#language').addEventListener('change', run(async () => {
   translateShell($('#language').value);
+  showSearches();
+  searchStatus.textContent = '';
   setProjectLinks();
   if (current) $('#html').href = base() + '/report.html?lang=' + locale();
   await refreshProjects();
