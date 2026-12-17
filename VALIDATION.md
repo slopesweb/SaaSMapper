@@ -101,3 +101,18 @@ isolated loopback startup smoke test, and both sandboxed Chromium suites passed.
 The production suite passed its four responsive widths and the axe-core
 checks in both themes. Hosted Actions remains configured with its job gated
 off. See [human validation](docs/HUMAN_VALIDATION.md) for remaining checks.
+
+## 2026-12-17 · Public presentation
+
+Verified the application source against the GitHub file hashes at 5955c2c.
+Node.js 24.24.0 ran npm ci --ignore-scripts --offline, npm test (10 passed,
+zero failures) and npm run build. The local test badge is a snapshot of
+this run. It does not represent a hosted CI workflow.
+
+The demo uses fictional Opal and Cove charts. SaaSMapper generated a
+portable ZIP, from which the two example HTML profiles and their images
+were extracted. The README previews use a static HTML renderer with
+layout adjustments. The GIF illustrates the workflow. No customer data
+or live product accounts were used. The console browser suite was not
+rerun for this documentation change because the local Chromium executable
+was unavailable. Existing release artifacts and tags are unchanged.

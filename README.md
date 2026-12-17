@@ -1,76 +1,71 @@
+![SaaSMapper by EXTUTIL — Compare SaaS workflows offline](docs/assets/banner.png)
+
 # SaaSMapper
 
-SaaSMapper is an offline workspace for documenting and comparing SaaS products.
-Organize screenshots by project and session, redact sensitive details before
-saving, and compare workflows side by side. Track feature coverage with
-checklists and share your findings as HTML reports, Markdown, JSON, or a
-portable ZIP.
+[![Version 1.0.0 · Node 22.2+ · MIT · 10 local tests passed](docs/assets/badges.svg)](VALIDATION.md)
 
-The app runs locally with no npm runtime dependencies. You choose what to
-capture and approve each image before it enters your library.
+**Compare how different SaaS products handle the same task.** Collect screenshots you approve, hide sensitive details and record exactly what you reviewed. Share the result as a report that opens offline.
 
-## Install and start
+[Português brasileiro](README.pt-BR.md) · [Installation](docs/INSTALLATION.md) · [Operator guide](docs/USER_GUIDE.md) · [Releases](https://github.com/slopesweb/SaaSMapper/releases) · [MIT](LICENSE)
 
-1. Install a supported Node.js LTS release (Node.js 22.2 or later). Verify
-   `node --version` and `npm --version`.
-2. Download the versioned ZIP and SHA-256 file from [GitHub Releases](https://github.com/slopesweb/SaaSMapper/releases).
-   Verify the ZIP hash before extracting it. See
-   [platform-specific instructions](docs/INSTALLATION.md).
-3. Open a terminal in the extracted directory and run:
+## Start in three commands
 
-   ```sh
-   npm run ui
-   ```
+Install Git and a supported [Node.js](https://nodejs.org/) LTS version (22.2 or newer). The console has zero npm runtime dependencies.
 
-4. Open the address printed in the terminal, normally
-   `http://127.0.0.1:4317`. Select English or Portuguese and a light or dark theme.
+```sh
+git clone https://github.com/slopesweb/SaaSMapper.git
+cd SaaSMapper
+npm run ui
+```
 
-Keep your project data in a separate directory when upgrading.
+Open the address printed in the terminal, normally **http://127.0.0.1:4317**. The default title is **Visual Catalog**. Choose English or Brazilian Portuguese and switch between light and dark themes. Stop the server with Ctrl+C.
 
-## Document a platform
+Prefer a ZIP? Follow the [download and checksum instructions](docs/INSTALLATION.md). To explore the included sample without running Node, open [docs/index.html](docs/index.html) in a browser after downloading the repository.
 
-- Select a project or create an isolated one. The default project opens existing
-  v0.2.0 workspace data.
-- Select a bundled profile or create your own. Record the official website,
-  environment, modules, categories and the authorized feature checklist. Add a
-  capture session and save the profile before importing images.
-- Navigate the authorized demo environment manually in your own browser.
-  Pick a tab, window or display through the console, paste a system screenshot,
-  or import a PNG/JPEG. For an entire page, use your browser's own full-page
-  screenshot tool, then import and select **Full page**.
-- Review the preview, apply black masks over sensitive pixels, and add
-  annotations if useful. Classify the screenshot and explicitly approve storage.
-- Search and filter the library by device, session, extent and tag. Record
-  coverage by marking checklist items and explaining skipped or unavailable
-  items. Select two screenshots under **Compare** to review them side by side.
+## Try a five-minute review
 
-See the [operator checklist](docs/OPERATOR.md) for the staged pilot sequence.
+Imagine comparing monthly revenue reports in two products. Which screens show the total? Did you check how to export it?
 
-## Export, back up, and recover
+1. **Set the scope.** Create a project and add two profiles. Give each the same checklist labels, such as “Monthly overview” and “Export options”.
+2. **Collect evidence.** Navigate a demo you have permission to use. Import a PNG or JPEG, paste a screenshot or select a window with the browser picker.
+3. **Review before saving.** Mask private details first, then add annotations. Approve the final image and save it. Editing clears approval.
+4. **Compare.** Under **Compare**, load the screenshots and pick one for each side. Update the checklist manually. A pending item means the reviewer still has work to do.
+5. **Share.** Download the portable ZIP, extract it and open its index.html. The report includes a feature matrix and per-profile evidence.
 
-- The library provides a profile HTML report and JSON manifest. Compare provides
-  the project Markdown/JSON and portable ZIP, including a feature matrix. Extract
-  the ZIP and open its `index.html`.
-- Export or import profile templates to reuse platform definitions. An import
-  creates a profile with a new ID within the selected project.
-- **Download project backup** writes a JSON recovery bundle with profile
-  settings, capture records, and deduplicated image bytes. **Restore backup to
-  a new project** verifies the contents and creates a separate project.
-- Keep exports and backups under operator control. They can contain images and
-  metadata even when the repository contains only source.
+![Illustrated walkthrough using synthetic examples, from import through comparison and export](docs/assets/walkthrough.gif)
 
-See the [operator guide](docs/USER_GUIDE.md) for the full workflow and
-[architecture](docs/ARCHITECTURE.md) for the storage model.
+## Read the evidence
 
-## Development
+These are rendered previews of HTML reports generated from **fictional products**. Both reviews cover the dashboard. Opal’s export options are pending, while Cove’s were deliberately skipped. Neither result establishes whether exports are available.
+
+| [Opal report](docs/demo/profiles/opal/index.html) | [Cove report](docs/demo/profiles/cove/index.html) |
+| --- | --- |
+| ![Opal report with export review pending](docs/assets/opal.png) | ![Cove report with export review skipped](docs/assets/cove.png) |
+
+## Choose an output
+
+| Goal | Format |
+| --- | --- |
+| Read findings in a browser | Profile HTML or portable project ZIP |
+| Include results in a design review | Markdown with a feature matrix |
+| Process the catalog in another tool | JSON manifest or project JSON |
+| Reuse a checklist without screenshots | Profile template JSON |
+| Restore a project with its images | Project backup JSON |
+
+## Keep your research private
+
+The console binds to loopback. You navigate the product yourself and approve every capture. The app stores data locally in `workspace/` by default. Set `SAASMAPPER_STORAGE` to keep projects outside the checkout and `SAASMAPPER_BRAND` to customize the title.
+
+Reports and backups may include screenshots and metadata. Check them before sharing. Use project backups for recovery. A portable report ZIP is for reading. See the [security policy](SECURITY.md) and [storage model](docs/ARCHITECTURE.md).
+
+## Develop and contribute
 
 ```sh
 npm ci --ignore-scripts
 npm test
 npm run build
-npm audit --omit=dev
 ```
 
-Use synthetic assets and release branches targeting `main`. The Spec Kit
-[production spec](specs/002-production-release/spec.md), [validation](VALIDATION.md)
-and [changelog](CHANGELOG.md) describe the release criteria and evidence.
+[Contributing](CONTRIBUTING.md) · [Validation evidence](VALIDATION.md) · [Changelog](CHANGELOG.md) · [Versioning](docs/VERSIONING.md) · [Roadmap](docs/ROADMAP.md) · [Brand assets](docs/assets/mark.svg)
+
+Developed by **EXTUTIL** and distributed under the [MIT License](LICENSE).

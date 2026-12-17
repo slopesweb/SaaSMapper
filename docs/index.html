@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore a sample SaaSMapper comparison. Document workflows and share offline reports without uploading your screenshots.">
+<title>SaaSMapper • Offline product research</title>
+<link rel="icon" href="assets/mark.svg">
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#060d20;color:white;font:17px/1.55 system-ui,sans-serif;max-width:1240px;padding:0 5%}nav,footer,.actions{display:flex;align-items:center;gap:20px;flex-wrap:wrap}nav,footer{padding:24px 0;justify-content:space-between}nav a:first-child{display:flex;gap:10px;align-items:center;color:white;text-decoration:none;font-weight:750;font-size:21px}a{color:#7ff3d4;text-underline-offset:5px}nav,section{border-bottom:1px solid #273250}section{padding:64px 0}h1,h2,p{margin:0 0 20px}h1,h2{line-height:1.03;letter-spacing:-.055em}h1{font-size:clamp(40px,5.3vw,78px)}h2{font-size:clamp(32px,4vw,52px)}p,footer,summary{color:#becbe3}strong{color:#72fac1;font:700 13px monospace;letter-spacing:1.8px;display:block;margin-bottom:20px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}.cta{display:inline-block;background:#74fac2;color:#06192a;padding:12px 18px;font-weight:700;border-radius:10px;text-decoration:none}a:focus-visible,summary:focus-visible{outline:3px solid #79fdde;outline-offset:5px}a:hover{text-decoration:underline}.art{position:relative;aspect-ratio:1.15;background:radial-gradient(#35447f 1px,transparent 1.5px) 0 0/19px 19px}.art img{width:83%;position:absolute;border:6px solid #223058;border-radius:14px;box-shadow:0 18px 46px #0007}.art img:first-child{top:5%;left:2%;transform:rotate(-5deg)}.art img:last-child{bottom:6%;right:2%;transform:rotate(4deg)}article{background:#101b36;border:1px solid #273558;padding:22px;border-radius:18px}article img{width:100%;border-radius:8px}h3{margin:10px 0 4px;font-size:26px}summary{cursor:pointer;margin-top:24px}details img{max-width:100%}pre{padding:18px;background:#101b36;overflow:auto;border-radius:10px;color:#a5fce1}footer{font-size:14px}@media(max-width:780px){.grid{grid-template-columns:1fr}section{padding:40px 0}.art{max-width:440px;width:100%;margin:auto}nav{font-size:15px}}
+</style>
+<nav><a href="./"><img src="assets/mark.svg" width="44" height="44" alt="">SaaSMapper</a><a href="https://github.com/slopesweb/SaaSMapper">GitHub ↗</a></nav>
+<main>
+<section class="grid">
+<div><strong>EXTUTIL　 /　 PRODUCT RESEARCH</strong>
+<h1>Compare SaaS workflows offline.</h1>
+<p>Save the screens you reviewed, mask sensitive details and track which features you still need to check. Your library stays on your machine.</p>
+<div class="actions"><a class="cta" href="#demo">Explore two reports ↓</a><a href="#start">Run locally</a></div></div>
+<div class="art" aria-hidden="true"><img src="demo/profiles/opal/images/51ef6e78f1ccbd515e4cfe8394fbb73d44da2362784ab1ebcf38ce47932f89fa.png" alt=""><img src="demo/profiles/cove/images/af860466df86ca4cf89ce20b17d963201d1f5e8856b53d7fe680010da5c4d7be.png" alt=""></div>
+</section>
+<section id="demo"><strong>01　 /　 SAMPLE REVIEW</strong><h2>What did the reviewer actually check?</h2>
+<p>Opal and Cove are fictional products. The reviewer captured both revenue dashboards. Opal’s export options are still pending. Cove’s were outside the scope of this review. Neither status tells you whether the product supports exports.</p>
+<div class="grid">
+<article><img src="demo/profiles/opal/images/51ef6e78f1ccbd515e4cfe8394fbb73d44da2362784ab1ebcf38ce47932f89fa.png" alt="Fictional Opal revenue chart in purple"><h3>Opal</h3><p>Export options · Pending</p><a href="demo/profiles/opal/index.html">Open Opal HTML report ↗</a></article>
+<article><img src="demo/profiles/cove/images/af860466df86ca4cf89ce20b17d963201d1f5e8856b53d7fe680010da5c4d7be.png" alt="Fictional Cove revenue chart in teal"><h3>Cove</h3><p>Export options · Skipped</p><a href="demo/profiles/cove/index.html">Open Cove HTML report ↗</a></article>
+</div>
+<details><summary>Watch the illustrated workflow</summary><img src="assets/walkthrough.gif" alt="Import a screenshot, track review status, compare the two reports and export findings."></details></section>
+<section id="start"><strong>02　 /　 QUICK START</strong><h2>Build your own library.</h2>
+<p>Use Git and Node.js 22.2 or later. No npm runtime dependencies.</p>
+<pre><code>git clone https://github.com/slopesweb/SaaSMapper.git
+cd SaaSMapper
+npm run ui</code></pre>
+<p>Open the address printed in the terminal. Import a PNG or JPEG you have permission to use. Review it before approving storage.</p>
+<div class="actions"><a class="cta" href="https://github.com/slopesweb/SaaSMapper/releases">Releases ↗</a><a href="https://github.com/slopesweb/SaaSMapper/blob/main/docs/USER_GUIDE.md">Operator guide</a></div></section>
+</main>
+<footer>© 2026 EXTUTIL · MIT <a href="https://github.com/slopesweb/SaaSMapper/blob/main/README.pt-BR.md" lang="pt-BR">Guia em português</a></footer></html>

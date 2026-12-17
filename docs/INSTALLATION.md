@@ -2,8 +2,8 @@
 
 ## Download and verify
 
-Download `SaaSMapper-<version>.zip` and its SHA-256 checksum from the private
-repository's Releases tab using your authorized account. The console needs
+Download `SaaSMapper-<version>.zip` and its SHA-256 checksum from the
+[GitHub Releases page](https://github.com/slopesweb/SaaSMapper/releases). The console needs
 Node.js 22.2 or later. Install a supported LTS from [Node.js](https://nodejs.org/en/download)
 using the distribution appropriate to your OS.
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Publish the EXTUTIL identity, bilingual quick start, synthetic report examples, contributor and security guidance, issue forms and [versioning policy](docs/VERSIONING.md).
+- Adopt the MIT License for the current source tree.
+
 ## 0.1.0
 
 - Initial offline visual catalog seed, operator guide, project constitution, profile placeholders and Codex kickoff instructions.

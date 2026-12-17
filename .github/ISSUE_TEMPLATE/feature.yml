@@ -1,0 +1,19 @@
+name: Feature request
+description: Suggest an improvement to offline research.
+body:
+  - type: textarea
+    id: workflow
+    attributes:
+      label: What task are you trying to complete?
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What would a successful result look like?
+    validations:
+      required: true
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Privacy, accessibility or offline requirements

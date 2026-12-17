@@ -46,10 +46,10 @@ independently of hosted Actions. The workflow uses a standard
 Linux runner, a five-minute timeout, and no Actions caches or uploaded artifacts.
 
 Package the approved Git commit with `git archive` and a versioned prefix.
-Download the ZIP and checksum from the private release into a temporary
+Download the ZIP and checksum from the release into a temporary
 workspace. Check the ZIP digest and integrity, extract it, and run the local
 CI gate from the extracted directory. Record the artifact digest, tag commit,
 commands, and results in the validation log. Verify that the tag is reachable
-from the synchronized remote main branch and the repository is private before
+from the synchronized remote main branch and the package contains no operator data before
 marking the release stable. Track [human verification](HUMAN_VALIDATION.md)
 separately.

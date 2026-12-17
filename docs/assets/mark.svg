@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="SaaSMapper">
+<rect width="256" height="256" fill="#050c22" rx="40"/>
+<g transform="translate(-1 0)">
+<path fill="#586eff" d="M166 50 206 31V77L166 96ZM66 80l41 16v47l-41-17zM129 176l63-29v49l-63 29z"/>
+<path fill="#70f9ad" d="M129 31l37 19v46l-37-18zM151 113l41 15v19l-33 16-8-3zM93 159l36 17v49l-36-18z"/>
+<path fill="#00e4d2" d="M66 60l63-29v47l-63 29zM107 96l44 17v47l-44-17zM54 176l39-17v48l-39 18z"/>
+</g></svg>

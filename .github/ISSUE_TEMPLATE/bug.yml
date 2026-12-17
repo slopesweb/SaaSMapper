@@ -1,0 +1,24 @@
+name: Bug report
+description: Report a reproducible problem with synthetic data.
+body:
+  - type: markdown
+    attributes:
+      value: Use SECURITY.md for security reports. Omit real screenshots and personal data.
+  - type: input
+    id: environment
+    attributes:
+      label: SaaSMapper version, operating system, Node.js and browser
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce using synthetic data
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
