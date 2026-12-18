@@ -62,7 +62,7 @@ Reports and backups may include screenshots and metadata. Check them before shar
 
 For support or product questions, reach us in Brazil.
 
-[slopesweb@gmail.com](mailto:slopesweb@gmail.com) · [+55 (77) 99944-8117](tel:+5577999448117) · [WhatsApp](https://wa.me/5577999448117)
+[extutil.com](https://extutil.com/) · [slopesweb@gmail.com](mailto:slopesweb@gmail.com) · [+55 (77) 99944-8117](tel:+5577999448117) · [WhatsApp](https://wa.me/5577999448117)
 
 [Report a vulnerability privately on GitHub](https://github.com/slopesweb/SaaSMapper/security/advisories/new). Keep security details out of public issues and WhatsApp. See our [security policy](SECURITY.md) for an email alternative.
 

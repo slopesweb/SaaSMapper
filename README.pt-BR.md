@@ -38,7 +38,7 @@ Os dados ficam na pasta local `workspace/`. Defina `SAASMAPPER_STORAGE` para esc
 
 Para suporte ou dúvidas sobre o produto, fale conosco no Brasil.
 
-[slopesweb@gmail.com](mailto:slopesweb@gmail.com) · [+55 (77) 99944-8117](tel:+5577999448117) · [WhatsApp](https://wa.me/5577999448117)
+[extutil.com](https://extutil.com/) · [slopesweb@gmail.com](mailto:slopesweb@gmail.com) · [+55 (77) 99944-8117](tel:+5577999448117) · [WhatsApp](https://wa.me/5577999448117)
 
 [Relate uma vulnerabilidade em privado pelo GitHub](https://github.com/slopesweb/SaaSMapper/security/advisories/new). Evite divulgar detalhes em issues públicas ou pelo WhatsApp. A [política de segurança](SECURITY.md) explica como entrar em contato por e-mail.
 

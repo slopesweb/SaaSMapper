@@ -16,7 +16,7 @@ Reports should identify whether the issue affects the current stable release, ma
 
 EXTUTIL provides general support by email, phone and WhatsApp. Reserve vulnerability details for the private reporting process above.
 
-[slopesweb@gmail.com](mailto:slopesweb@gmail.com) · [+55 (77) 99944-8117](tel:+5577999448117) · [WhatsApp](https://wa.me/5577999448117)
+[extutil.com](https://extutil.com/) · [slopesweb@gmail.com](mailto:slopesweb@gmail.com) · [+55 (77) 99944-8117](tel:+5577999448117) · [WhatsApp](https://wa.me/5577999448117)
 
 ## Local use
 
