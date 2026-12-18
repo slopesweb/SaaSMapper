@@ -8,6 +8,7 @@ const draft = $('#draft');
 const picker = $('#profile');
 const projects = $('#project');
 const filter = $('#filter');
+const favoritesOnly = $('#favorites-only');
 const settings = $('#settings');
 const counts = $('#counts');
 const items = $('#items');
@@ -87,13 +88,59 @@ function renderChoices(profile) {
   }
 }
 
+function favoriteButton(capture) {
+  const view = listing;
+  const button = node('button');
+  button.type = 'button';
+  button.disabled = !view.favorites;
+  button.setAttribute('aria-label', t.favorite + ' · ' + capture.title);
+  function display() {
+    const marked = view.favorites?.has(capture.id) ?? false;
+    button.setAttribute('aria-pressed', String(marked));
+    button.textContent = (marked ? '★ ' : '☆ ') + t.favorite;
+  }
+  display();
+  button.addEventListener('click', async () => {
+    if (view !== listing || view.updating.has(capture.id)) return;
+    const favorite = !view.favorites.has(capture.id);
+    view.updating.add(capture.id);
+    button.setAttribute('aria-busy', 'true');
+    try {
+      await api(base() + '/favorites', {id: capture.id, favorite});
+      if (view !== listing) return;
+      if (favorite) view.favorites.add(capture.id);
+      else view.favorites.delete(capture.id);
+      if (!button.isConnected || (favoritesOnly.checked && !favorite)) {
+        const focused = document.activeElement === button;
+        renderCards();
+        if (focused) favoritesOnly.focus();
+      } else {
+        display();
+      }
+      announce(favorite ? t.favoriteAdded : t.favoriteRemoved);
+    } catch {
+      if (view === listing) announce(t.favoriteError);
+    } finally {
+      view.updating.delete(capture.id);
+      button.removeAttribute('aria-busy');
+    }
+  });
+  return button;
+}
+
 function renderCards() {
   const cards = $('#cards');
   cards.replaceChildren();
   if (!listing) return;
+  favoritesOnly.disabled = !listing.favorites;
+  if (!listing.favorites) {
+    favoritesOnly.checked = false;
+    cards.append(node('p', t.favoritesUnavailable));
+  }
   const search = $('#search').value.trim().toLocaleLowerCase(locale());
   const names = new Map(listing.profile.sessions.map(session => [session.id, session.name]));
   for (const capture of listing.data.captures.toReversed()) {
+    if (favoritesOnly.checked && !listing.favorites.has(capture.id)) continue;
     if (filter.value && !capture.tags?.includes(filter.value)) continue;
     if ($('#filter-session').value && $('#filter-session').value !== capture.session) continue;
     if ($('#filter-device').value && $('#filter-device').value !== (capture.device ?? 'unspecified')) continue;
@@ -117,6 +164,7 @@ function renderCards() {
       card.append(list);
     }
     if (capture.tags?.length) card.append(node('p', capture.tags.join(', ')));
+    card.append(favoriteButton(capture));
     cards.append(card);
   }
   if (!cards.children.length) cards.append(node('p', t.empty));
@@ -184,7 +232,7 @@ async function load(id, {updateSettings = true} = {}) {
   const result = await api(base(id));
   if (projectId !== scopedProject || picker.value !== id) return;
   current = id;
-  listing = result;
+  listing = {...result, favorites: result.favorites === null ? null : new Set(result.favorites), updating: new Set()};
   $('#html').href = base() + '/report.html?lang=' + locale();
   $('#json').href = base() + '/manifest.json';
   $('#profile-export').href = base() + '/profile.json';
@@ -295,7 +343,7 @@ async function syncSearches(body) {
 $('#save-search').addEventListener('submit', event => {
   event.preventDefault();
   const values = Object.entries(searchControls).map(([key, control]) => [key, control.value]);
-  syncSearches({action: 'save', name: searchName.value, ...Object.fromEntries(values)});
+  syncSearches({action: 'save', name: searchName.value, favoritesOnly: favoritesOnly.checked, ...Object.fromEntries(values)});
 });
 searchList.addEventListener('change', () => {
   searchStatus.textContent = '';
@@ -303,10 +351,12 @@ searchList.addEventListener('change', () => {
 });
 $('#restore-search').addEventListener('click', () => {
   const saved = savedSearches.find(row => row.id === searchList.value);
-  if (!saved || !listing || current !== picker.value || !restoreFilters(searchControls, saved)) {
+  if (!saved || !listing || current !== picker.value ||
+      (saved.favoritesOnly && !listing.favorites) || !restoreFilters(searchControls, saved)) {
     searchStatus.textContent = t.searchUnavailable;
     return;
   }
+  favoritesOnly.checked = saved.favoritesOnly === true;
   renderCards();
   searchStatus.textContent = t.searchRestored;
 });
@@ -322,6 +372,7 @@ async function chooseProject(id) {
   projects.value = id;
   current = undefined;
   listing = undefined;
+  favoritesOnly.checked = false;
   for (const control of Object.values(searchControls)) control.value = '';
   searchName.value = searchStatus.textContent = '';
   savedSearches = [];
@@ -462,6 +513,7 @@ picker.addEventListener('change', run(async () => {
 for (const select of [filter, $('#filter-session'), $('#filter-device'), $('#filter-extent')]) {
   select.addEventListener('change', renderCards);
 }
+favoritesOnly.addEventListener('change', renderCards);
 $('#search').addEventListener('input', renderCards);
 $('#new-profile').addEventListener('click', run(async () => {
   const id = getId(t.slug);

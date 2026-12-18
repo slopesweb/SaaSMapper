@@ -1,6 +1,9 @@
 import { messages as english } from './messages.mjs';
 
 const brazilian = {
+  favorite: 'Favorito', favoriteAdded: 'Adicionado aos favoritos.', favoriteRemoved: 'Removido dos favoritos.',
+  favoriteError: 'Não foi possível atualizar o favorito. Recarregue o perfil e tente novamente.',
+  favoritesUnavailable: 'Não foi possível ler os favoritos. Suas capturas continuam disponíveis.',
   invalidSearch: 'Confira o nome da busca e os filtros. Use até 1.000 caracteres na pesquisa.',
   chooseSearch: 'Escolha uma busca', noSearches: 'Nenhuma busca salva',
   searchSaved: 'Busca salva.', searchDeleted: 'Busca excluída.', searchRestored: 'Busca restaurada.',
@@ -36,6 +39,7 @@ const brazilian = {
 };
 
 const shell = {
+  'Favorites only': 'Somente favoritos',
   'Saved searches': 'Buscas salvas',
   'Search name': 'Nome da busca',
   'Save current filters': 'Salvar filtros atuais',

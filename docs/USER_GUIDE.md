@@ -32,6 +32,19 @@ The dashboard counts profiles, capture records, unique images and sessions.
 5. Use the library to search titles, modules, features, categories, sessions,
    tags, and annotation text. Filters combine with search.
 
+## Capture favorites
+
+In **Screenshot library**, select **Favorite** on an approved capture.
+Use Enter or Space on the button to toggle the star. Check **Favorites only**
+to narrow the current results. Uncheck it to see all matches again.
+Saving a search remembers this filter and uses the current stars each time
+you restore it. Older searches restore with the filter off.
+
+Each project stores marks by capture ID in the profile's local
+`.favorites.json` file. Two records with the same image can have different
+stars. Marks survive restarts and stay out of reports and backups. If the
+file is unreadable, the library remains available with favorites disabled.
+
 ## Saved searches
 
 In **Screenshot library**, enter a query or choose filters. Expand **Saved
@@ -40,7 +53,8 @@ current filters**. Only an explicit save stores your query. Avoid sensitive
 terms. The query limit for saved searches is 1,000 characters.
 
 Choose a name under **Project searches** and select **Restore search**.
-The query, session, device, extent and tag apply to the current profile.
+The query, session, device, extent, tag and favorites filter apply to the
+current profile.
 If a session or tag is unavailable, your existing filters stay in place.
 Switch to a matching profile and try again. **Delete search** asks for
 confirmation and leaves your current filters and screenshots intact.

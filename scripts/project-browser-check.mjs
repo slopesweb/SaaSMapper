@@ -66,6 +66,16 @@ try {
   await page.getByText('Screenshot stored locally.').waitFor();
   await page.getByRole('heading', {name: 'Annotated synthetic account'}).waitFor();
 
+  const only = page.getByRole('checkbox', {name: 'Favorites only'});
+  const favorite = page.getByRole('button', {name: 'Favorite · Annotated synthetic account'});
+  assert.equal(await favorite.getAttribute('aria-pressed'), 'false');
+  await only.press('Space');
+  await page.getByText('No screenshots match this selection.').waitFor();
+  await only.press('Space');
+  await favorite.press('Space');
+  await page.getByText('Added to favorites.', {exact: true}).waitFor();
+  assert.equal(await favorite.getAttribute('aria-pressed'), 'true');
+  await only.press('Space');
   await page.getByLabel('Filter by device').selectOption('desktop');
   await page.getByText('No screenshots match this selection.').waitFor();
   await page.getByLabel('Filter by device').selectOption('mobile');
@@ -90,6 +100,8 @@ try {
   await page.locator('#filter-session option', {hasText: 'Synthetic Session'}).waitFor({state: 'attached'});
   await page.getByRole('button', {name: 'Restore search'}).press('Enter');
   await page.getByText('Search restored.', {exact: true}).waitFor();
+  assert.ok(await only.isChecked());
+  assert.equal(await favorite.getAttribute('aria-pressed'), 'true');
   assert.equal(await page.locator('#search').inputValue(), 'Synthetic marker');
   assert.equal(await page.locator('#filter-session option:checked').textContent(), 'Synthetic Session');
   assert.equal(await page.locator('#filter-device').inputValue(), 'mobile');
@@ -97,11 +109,21 @@ try {
   assert.equal(await page.locator('#filter').inputValue(), 'demo');
   await page.getByRole('heading', {name: 'Annotated synthetic account'}).waitFor();
   await page.locator('#project').selectOption('default');
+  assert.equal(await only.isChecked(), false);
   await page.locator('#search-list option', {hasText: 'No saved searches'}).waitFor({state: 'attached'});
   assert.equal(await page.locator('#search-list option').count(), 1);
   await page.locator('#project').selectOption('synthetic-project');
   await page.locator('#search-list').selectOption(savedId);
+  await page.getByRole('heading', {name: 'Annotated synthetic account'}).waitFor();
   await page.locator('#language').selectOption('pt-BR');
+  const onlyPt = page.getByRole('checkbox', {name: 'Somente favoritos'});
+  await onlyPt.press('Space');
+  await page.getByRole('button', {name: 'Favorito · Annotated synthetic account'}).press('Enter');
+  await page.getByText('Removido dos favoritos.', {exact: true}).waitFor();
+  assert.equal(await page.getByRole('article').count(), 0);
+  assert.equal(await page.locator(':focus').getAttribute('id'), 'favorites-only');
+  await onlyPt.press('Space');
+  await page.getByRole('heading', {name: 'Annotated synthetic account'}).waitFor();
   page.once('dialog', dialog => dialog.dismiss());
   await page.getByRole('button', {name: 'Excluir busca'}).press('Enter');
   assert.equal(await page.locator('#search-list').inputValue(), savedId);

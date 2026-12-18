@@ -1,5 +1,8 @@
 // Replace this dictionary and translate the HTML shell to add a locale.
 export const messages = {
+  favorite: 'Favorite', favoriteAdded: 'Added to favorites.', favoriteRemoved: 'Removed from favorites.',
+  favoriteError: 'Could not update this favorite. Reload the profile and try again.',
+  favoritesUnavailable: 'Favorites could not be read. Your captures are still available.',
   invalidSearch: 'Check the search name and filters. Use up to 1,000 characters in the query.',
   chooseSearch: 'Choose a search', noSearches: 'No saved searches',
   searchSaved: 'Search saved.', searchDeleted: 'Search deleted.', searchRestored: 'Search restored.',

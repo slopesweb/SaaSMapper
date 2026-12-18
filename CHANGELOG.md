@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Star individual captures per project and profile. Combine **Favorites only** with other library filters and saved searches.
+
 - Save, restore and delete named library searches per project. Search terms stay local and are excluded from reports and backups.
 
 - Add official EXTUTIL support contacts and private vulnerability reporting links to the website, both READMEs and the security policy.

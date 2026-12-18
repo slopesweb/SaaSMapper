@@ -142,3 +142,19 @@ and confirm paths for deletion. The updated project browser script passed
 node --check. Playwright could not launch Chromium because its executable
 was absent. Real browser rendering, keyboard and viewport checks remain
 pending. All fixtures were synthetic.
+
+## 2026-12-18 · Capture favorites
+
+Based on feature/daily-improvements at 3f5fd05. Node.js 24.24.0 passed all
+17 tests with npm test. npm run build passed. Four new synthetic tests
+cover identical images with separate IDs, restart persistence, project and
+profile boundaries, concurrent writes, invalid requests, damaged preferences,
+saved search compatibility and byte-identical ZIP and backup output.
+
+A temporary simulated DOM exercised both languages against the loopback
+server, including filtering, saving and restoring searches, switching
+projects and returning focus after removal. The expanded project browser
+script passed node --check. Playwright could not launch because its Chromium
+executable was missing. The separate browser could not reach the loopback
+server (ERR_CONNECTION_REFUSED). Real keyboard, rendering and responsive
+checks remain pending.

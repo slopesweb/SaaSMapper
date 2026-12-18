@@ -1,3 +1,4 @@
+import { favorites, setFavorite } from './favorites.mjs';
 import { searches, changeSearches } from './searches.mjs';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
@@ -106,7 +107,10 @@ export function catalogServer({root = storageRoot(), brand = 'Visual Catalog'} =
       const [, id, action] = match;
       if (request.method === 'GET') {
         const data = await manifest(localRoot, id);
-        if (!action) return send({data, profile: await profile(localRoot, id)});
+        if (!action) return send({
+          data, profile: await profile(localRoot, id),
+          favorites: await favorites(localRoot, id, data.captures)
+        });
         if (action === 'profile.json') return send(profileTemplate(await profile(localRoot, id)));
         if (action === 'logo') {
           const logo = logoBytes((await profile(localRoot, id)).logo);
@@ -120,6 +124,9 @@ export function catalogServer({root = storageRoot(), brand = 'Visual Catalog'} =
         if (/^images\/[a-f0-9]{64}\.(png|jpg)$/.test(action) && data.captures.some(c => c.file === action)) {
           return send(await readFile(join(profilePath(localRoot, id), action)), action.endsWith('.png') ? 'image/png' : 'image/jpeg');
         }
+      }
+      if (request.method === 'POST' && action === 'favorites') {
+        return send(await setFavorite(localRoot, id, await readJson(request, 1024)));
       }
       if (request.method === 'POST' && ['settings', 'captures'].includes(action)) {
         const input = await readJson(request);

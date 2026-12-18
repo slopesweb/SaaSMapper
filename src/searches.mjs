@@ -3,14 +3,15 @@ import { mkdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { devices, extents, writeAtomic } from './catalog.mjs';
 
-function validate({name, query, session, device, extent, tag} = {}) {
+function validate({name, query, session, device, extent, tag, favoritesOnly = false} = {}) {
   const title = typeof name === 'string' ? name.trim().normalize('NFC') : '';
   if (!title || title.length > 80 || /[\r\n]/.test(title) ||
       typeof query !== 'string' || query.length > 1000 ||
       typeof session !== 'string' || (session && !/^[a-z0-9][a-z0-9-]{0,63}$/.test(session)) ||
       (device !== '' && !devices.includes(device)) || (extent !== '' && !extents.includes(extent)) ||
+      typeof favoritesOnly !== 'boolean' ||
       typeof tag !== 'string' || tag.length > 200) throw new Error('Invalid search');
-  return {name: title, query, session, device, extent, tag};
+  return {name: title, query, session, device, extent, tag, ...(favoritesOnly ? {favoritesOnly} : {})};
 }
 
 export async function searches(root) {

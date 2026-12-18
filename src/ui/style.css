@@ -17,6 +17,8 @@ a { color: #075b63; }
 header :focus-visible { outline-color: #ffd482; }
 img { display: block; max-width: 100%; max-height: 34rem; object-fit: contain; }
 #preview { margin: 1rem 0; }
+#cards button[aria-pressed] { display: block; margin-top: .65rem; overflow-wrap: anywhere; }
+#cards button[aria-pressed="true"] { background: #ffda75; color: #172337; }
 .cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); margin-top: 1rem; }
 article, fieldset { min-width: 0; margin: .5rem 0; padding: .75rem; border: 1px solid #cadbe2; border-radius: .5rem; }
 .skip { position: absolute; transform: translateY(-200%); background: white; padding: .5rem; }
