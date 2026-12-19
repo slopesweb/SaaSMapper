@@ -11,6 +11,7 @@ import { coverageMatrix, duplicateGroups, markdownReport, portableReport, review
 import { logoBytes, profile, profiles, profileTemplate, saveProfile } from './profiles.mjs';
 
 const assets = new Map([
+  ['/coverage.mjs', ['coverage.mjs', 'text/javascript']],
   ['/', ['index.html', 'text/html']],
   ['/library-searches.mjs', ['library-searches.mjs', 'text/javascript']],
   ['/app.mjs', ['app.mjs', 'text/javascript']],

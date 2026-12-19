@@ -114,7 +114,6 @@
         <label>Import profile template <input id="profile-import" type="file" accept=".json,application/json"></label>
       </div>
       <p>Coverage reflects the operator’s checklist.</p>
-      <p id="counts"></p>
       <form id="settings">
         <label>Profile name <input name="name" required maxlength="200"></label>
         <div class="fields">
@@ -132,6 +131,8 @@
           <div id="sessions"></div>
           <button id="new-session" type="button">Add capture session</button>
         </fieldset>
+        <label class="check"><input id="pending-only" type="checkbox" aria-controls="items"> Pending only</label>
+        <p id="counts" role="status"></p>
         <div id="items"></div>
         <div class="toolbar"><button id="add-item" type="button">Add checklist item</button><button type="submit">Save profile</button></div>
       </form>

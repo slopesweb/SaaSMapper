@@ -1,5 +1,6 @@
 // Replace this dictionary and translate the HTML shell to add a locale.
 export const messages = {
+  noPending: 'No pending items in this checklist.',
   favorite: 'Favorite', favoriteAdded: 'Added to favorites.', favoriteRemoved: 'Removed from favorites.',
   favoriteError: 'Could not update this favorite. Reload the profile and try again.',
   favoritesUnavailable: 'Favorites could not be read. Your captures are still available.',

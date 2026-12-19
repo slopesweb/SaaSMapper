@@ -65,6 +65,14 @@ backups. A restored project starts with an empty search list.
 
 ## Coverage, comparison, and reports
 
+In **Profile and coverage**, check **Pending only** above the checklist
+to focus on remaining items. Press Space on the checkbox to toggle it.
+After changing a status, finish any note before leaving the row. The row
+then disappears from the filtered view. **Save profile** saves the full
+checklist, including hidden entries. Clear the checkbox to see all entries.
+Changing projects or profiles clears the filter. Reports always use the
+full saved checklist.
+
 Review coverage manually. Items can be pending, captured, skipped or
 unavailable. Skipped and unavailable items require a reason. The project feature
 matrix matches checklist labels across profiles using canonical Unicode text and

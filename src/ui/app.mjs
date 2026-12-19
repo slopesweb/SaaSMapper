@@ -1,3 +1,4 @@
+import { coverageFilter, readChecklist, statuses } from './coverage.mjs';
 import { restoreFilters } from './library-searches.mjs';
 import { annotate, captureFrame, redact } from './capture.mjs';
 import { locale, translateShell, translateError, messages as t } from './locale.mjs';
@@ -12,7 +13,7 @@ const favoritesOnly = $('#favorites-only');
 const settings = $('#settings');
 const counts = $('#counts');
 const items = $('#items');
-const statuses = ['pending', 'captured', 'skipped', 'unavailable'];
+const coverage = coverageFilter(items, $('#pending-only'), counts, t);
 const devices = ['unspecified', 'desktop', 'tablet', 'mobile'];
 const extents = ['unspecified', 'viewport', 'full-page'];
 let current;
@@ -195,6 +196,7 @@ function addItem(item = {label: '', status: 'pending', note: ''}) {
   remove.type = 'button';
   remove.addEventListener('click', () => {
     row.remove();
+    coverage.render();
     $('#add-item').focus();
   });
   const fields = node('div');
@@ -231,6 +233,7 @@ async function load(id, {updateSettings = true} = {}) {
   const scopedProject = projectId;
   const result = await api(base(id));
   if (projectId !== scopedProject || picker.value !== id) return;
+  if (current !== id) coverage.reset();
   current = id;
   listing = {...result, favorites: result.favorites === null ? null : new Set(result.favorites), updating: new Set()};
   $('#html').href = base() + '/report.html?lang=' + locale();
@@ -253,7 +256,7 @@ async function load(id, {updateSettings = true} = {}) {
   for (const session of result.profile.sessions) addSession(session);
   items.replaceChildren();
   for (const item of result.profile.checklist) addItem(item);
-  counts.textContent = statuses.map(status => `${t[status]}: ${result.profile.checklist.filter(item => item.status === status).length}`).join(' · ');
+  coverage.render();
 }
 
 async function updateStats() {
@@ -372,6 +375,7 @@ async function chooseProject(id) {
   projects.value = id;
   current = undefined;
   listing = undefined;
+  coverage.reset();
   favoritesOnly.checked = false;
   for (const control of Object.values(searchControls)) control.value = '';
   searchName.value = searchStatus.textContent = '';
@@ -527,15 +531,16 @@ $('#new-profile').addEventListener('click', run(async () => {
 $('#new-session').addEventListener('click', () => addSession({
   id: crypto.randomUUID(), name: '', createdAt: new Date().toISOString()
 }).focus());
-$('#add-item').addEventListener('click', () => addItem().focus());
+$('#add-item').addEventListener('click', () => {
+  const title = addItem();
+  coverage.render();
+  title.focus();
+});
 settings.addEventListener('submit', run(async event => {
   event.preventDefault();
   const id = current;
   if (picker.value !== id) return;
-  const checklist = [...items.children].map(row => {
-    const [title, state, note] = row.querySelectorAll('input, select');
-    return {label: title.value, status: state.value, note: note.value};
-  });
+  const checklist = readChecklist(items);
   const fields = settings.elements;
   const target = base(id) + '/settings';
   const selected = projectId;
@@ -551,7 +556,12 @@ settings.addEventListener('submit', run(async event => {
   if (logo && logo.size > 512 * 1024) throw new Error(t.invalidFile);
   if (logo) data.logo = await encode(logo);
   else if (fields.removeLogo.checked) data.logo = '';
-  await api(target, data);
+  try {
+    await api(target, data);
+  } catch (error) {
+    if (projectId === selected && current === id) coverage.reset();
+    throw error;
+  }
   if (projectId !== selected) return;
   await refresh(picker.value);
   announce(t.settingsSaved);
@@ -751,7 +761,7 @@ $('#language').addEventListener('change', run(async () => {
       name.firstChild.textContent = t.sessionName;
       closed.firstChild.textContent = t.sessionClosed;
     }
-    counts.textContent = statuses.map(status => `${t[status]}: ${listing.profile.checklist.filter(item => item.status === status).length}`).join(' · ');
+    coverage.render();
     await updateStats();
   }
   if (!$('#comparison-content').hidden) $('#load-comparison').click();

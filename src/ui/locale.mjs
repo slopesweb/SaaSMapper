@@ -1,6 +1,7 @@
 import { messages as english } from './messages.mjs';
 
 const brazilian = {
+  noPending: 'Nenhum item pendente neste checklist.',
   favorite: 'Favorito', favoriteAdded: 'Adicionado aos favoritos.', favoriteRemoved: 'Removido dos favoritos.',
   favoriteError: 'Não foi possível atualizar o favorito. Recarregue o perfil e tente novamente.',
   favoritesUnavailable: 'Não foi possível ler os favoritos. Suas capturas continuam disponíveis.',
@@ -39,6 +40,7 @@ const brazilian = {
 };
 
 const shell = {
+  'Pending only': 'Somente pendentes',
   'Favorites only': 'Somente favoritos',
   'Saved searches': 'Buscas salvas',
   'Search name': 'Nome da busca',

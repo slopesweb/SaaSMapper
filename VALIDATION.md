@@ -158,3 +158,21 @@ script passed node --check. Playwright could not launch because its Chromium
 executable was missing. The separate browser could not reach the loopback
 server (ERR_CONNECTION_REFUSED). Real keyboard, rendering and responsive
 checks remain pending.
+
+## 2026-12-19 · Pending coverage filter
+
+Base dcd034d on feature/daily-improvements. The pinned SHA256SUMS blob,
+all 110 entries and the complete Git tree matched the isolated snapshot.
+Spec Kit 1.4.6 found the specification, plan and tasks for feature 005.
+Node.js 24.24.0 passed npm ci --ignore-scripts --offline, all 21 tests
+and npm run build. The four new synthetic tests cover a profile round trip
+with hidden edits, duplicate labels, all statuses, empty results, adding
+and removing rows, focus changes, click timing and validation recovery.
+
+A temporary simulated DOM using the local HTTP server exercised both
+languages, filtered saving, project switching, removal and empty feedback,
+plus saved searches and favorites. The expanded project browser script
+passed node --check. Playwright could not launch before or after the
+changes because chromium_headless_shell-1200 was absent. The system
+Chromium launcher also lacked its binary. Keyboard operation, native
+validation focus and layout in a real browser still need verification.
