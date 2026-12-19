@@ -32,7 +32,46 @@ The dashboard counts profiles, capture records, unique images and sessions.
 5. Use the library to search titles, modules, features, categories, sessions,
    tags, and annotation text. Filters combine with search.
 
+## Capture favorites
+
+In **Screenshot library**, select **Favorite** on an approved capture.
+Use Enter or Space on the button to toggle the star. Check **Favorites only**
+to narrow the current results. Uncheck it to see all matches again.
+Saving a search remembers this filter and uses the current stars each time
+you restore it. Older searches restore with the filter off.
+
+Each project stores marks by capture ID in the profile's local
+`.favorites.json` file. Two records with the same image can have different
+stars. Marks survive restarts and stay out of reports and backups. If the
+file is unreadable, the library remains available with favorites disabled.
+
+## Saved searches
+
+In **Screenshot library**, enter a query or choose filters. Expand **Saved
+searches**, enter a unique name (up to 80 characters) and select **Save
+current filters**. Only an explicit save stores your query. Avoid sensitive
+terms. The query limit for saved searches is 1,000 characters.
+
+Choose a name under **Project searches** and select **Restore search**.
+The query, session, device, extent, tag and favorites filter apply to the
+current profile.
+If a session or tag is unavailable, your existing filters stay in place.
+Switch to a matching profile and try again. **Delete search** asks for
+confirmation and leaves your current filters and screenshots intact.
+
+Saved searches live in the project's local `.searches.json` file. They
+survive restarts and stay out of shared reports, templates and project
+backups. A restored project starts with an empty search list.
+
 ## Coverage, comparison, and reports
+
+In **Profile and coverage**, check **Pending only** above the checklist
+to focus on remaining items. Press Space on the checkbox to toggle it.
+After changing a status, finish any note before leaving the row. The row
+then disappears from the filtered view. **Save profile** saves the full
+checklist, including hidden entries. Clear the checkbox to see all entries.
+Changing projects or profiles clears the filter. Reports always use the
+full saved checklist.
 
 Review coverage manually. Items can be pending, captured, skipped or
 unavailable. Skipped and unavailable items require a reason. The project feature
