@@ -298,7 +298,7 @@ async function refreshProjects() {
 }
 
 function setProjectLinks() {
-  for (const [link, path] of [['backup', '/backup.json'], ['report-md', '/report.md'],
+  for (const [link, path] of [['backup', '/backup.json'], ['report-md', '/report.md'], ['matrix-csv', '/matrix.csv'],
     ['report-json', '/report.json'], ['report-zip', '/report.zip']]) {
     $('#' + link).href = catalogUrl(path) + '?lang=' + locale();
   }

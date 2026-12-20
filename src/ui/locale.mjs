@@ -123,6 +123,7 @@ const shell = {
   'Save profile': 'Salvar perfil',
   'Compare screenshots': 'Comparar capturas',
   'Load screenshots for comparison': 'Carregar capturas para comparação',
+  'Download feature matrix (CSV)': 'Baixar matriz de funcionalidades (CSV)',
   'Download Markdown report': 'Baixar relatório Markdown',
   'Download project JSON': 'Baixar JSON do projeto',
   'Download portable report ZIP': 'Baixar relatório portátil em ZIP',

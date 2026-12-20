@@ -176,3 +176,24 @@ passed node --check. Playwright could not launch before or after the
 changes because chromium_headless_shell-1200 was absent. The system
 Chromium launcher also lacked its binary. Keyboard operation, native
 validation focus and layout in a real browser still need verification.
+
+## 2026-12-20 · CSV feature matrix
+
+Verified the isolated snapshot against feature/daily-improvements at
+745cad4, including all 115 SHA-256 entries. Spec Kit 1.4.6 found the
+specification, plan and tasks for feature 006. Node.js 24.24.0 passed
+npm ci --ignore-scripts --offline, npm test (25 tests) and npm run build.
+
+Four new synthetic tests cover UTF-8 BOM, CRLF records, multilingual labels,
+Unicode grouping, repeated statuses, sparse cells, multiline quoting,
+formula-like prefixes, empty input and the scoped attachment endpoint.
+The HTTP test checks project isolation and exclusion of capture, session
+and documentation text. Python's strict CSV reader independently recovered
+1,000 generated rows in each locale, including embedded CR, LF and quotes.
+
+A simulated DOM using the loopback server verified the link and CSV content
+after project and language changes. The updated keyboard download scenario
+passed node --check. Playwright could not launch before or after the change
+because chromium_headless_shell-1200 and the system Chromium binary were
+missing. Real browser downloads and spreadsheet application behavior remain
+unverified.

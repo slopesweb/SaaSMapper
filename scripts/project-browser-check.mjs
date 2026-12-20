@@ -137,6 +137,13 @@ try {
   await page.locator('#search-list').selectOption(savedId);
   await page.getByRole('heading', {name: 'Annotated synthetic account'}).waitFor();
   await page.locator('#language').selectOption('pt-BR');
+  const csvPt = page.getByRole('link', {name: 'Baixar matriz de funcionalidades (CSV)'});
+  const [download] = await Promise.all([page.waitForEvent('download'), csvPt.press('Enter')]);
+  assert.equal(download.suggestedFilename(), 'feature-matrix.csv');
+  const csv = await readFile(await download.path(), 'utf8');
+  assert.ok(csv.startsWith('\uFEFF"Funcionalidade",'));
+  assert.match(csv, /"Revisão",.*"Pendente"/);
+  assert.doesNotMatch(csv, /Annotated synthetic account/);
   const pendingPt = page.getByRole('checkbox', {name: 'Somente pendentes'});
   await pendingPt.press('Space');
   assert.equal(await page.getByRole('textbox', {name: 'Nome do item'}).inputValue(), 'Revisão');
@@ -157,6 +164,8 @@ try {
   await page.getByText('Busca excluída.', {exact: true}).waitFor();
   assert.equal(await page.locator('#search-list option').count(), 1);
   await page.locator('#language').selectOption('en-US');
+  const csvEn = page.getByRole('link', {name: 'Download feature matrix (CSV)'});
+  assert.equal(await csvEn.getAttribute('href'), '/api/project/synthetic-project/matrix.csv?lang=en-US');
   await page.getByRole('button', {name: 'Load screenshots for comparison'}).click();
   await page.getByRole('rowheader', {name: 'Lookup'}).waitFor();
   const base = origin + '/api/project/synthetic-project';

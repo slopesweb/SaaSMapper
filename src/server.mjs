@@ -7,7 +7,7 @@ import { pathToFileURL } from 'node:url';
 import { addCapture, imageLimit, label, manifest, profilePath, render } from './catalog.mjs';
 import { backupLimit, backupProject, restoreProject } from './backup.mjs';
 import { createProject, project, projectRoot, projects, renameProject, storageRoot } from './workspace.mjs';
-import { coverageMatrix, duplicateGroups, markdownReport, portableReport, review } from './report.mjs';
+import { coverageMatrix, csvMatrix, duplicateGroups, markdownReport, portableReport, review } from './report.mjs';
 import { logoBytes, profile, profiles, profileTemplate, saveProfile } from './profiles.mjs';
 
 const assets = new Map([
@@ -93,6 +93,12 @@ export function catalogServer({root = storageRoot(), brand = 'Visual Catalog'} =
         const entries = await review(localRoot);
         if (path.endsWith('.md')) return send(markdownReport(brand, entries, language), 'text/markdown');
         return send({entries, duplicates: duplicateGroups(entries), matrix: coverageMatrix(entries)});
+      }
+      if (request.method === 'GET' && path === '/api/matrix.csv') {
+        const entries = (await profiles(localRoot)).map(profile => ({profile}));
+        const csv = csvMatrix(entries, language);
+        response.setHeader('Content-Disposition', 'attachment; filename="feature-matrix.csv"');
+        return send(csv, 'text/csv');
       }
       if (request.method === 'GET' && path === '/api/backup.json') {
         response.setHeader('Content-Disposition', 'attachment; filename="saasmapper-backup.json"');

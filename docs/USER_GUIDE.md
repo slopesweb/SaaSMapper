@@ -79,6 +79,18 @@ matrix matches checklist labels across profiles using canonical Unicode text and
 case-insensitive comparison. A blank cell means the platform has no item with
 that label.
 
+Save your edits, then choose **Compare screenshots** → **Download feature
+matrix (CSV)**. The local file `feature-matrix.csv` includes all saved
+checklist statuses and notes for the active project, even when **Pending
+only** is checked. It excludes screenshots and their metadata. Review notes
+before sharing. Repeated statuses for a feature share one cell.
+
+Import as UTF-8 with a comma delimiter and double quotes. For spreadsheets
+that default to semicolons, select the comma explicitly. The file includes
+a UTF-8 BOM and uses the interface language for status names and the first
+column header. Formula-like cells receive a leading apostrophe, which some
+readers display. Import columns as text to preserve labels such as 001.
+
 Select left and right screenshots for human comparison. An identical SHA-256
 indicates equality of stored bytes. The ZIP contains per-profile HTML/JSON,
 image assets, Markdown and the matrix. HTML, Markdown, and ZIP report labels

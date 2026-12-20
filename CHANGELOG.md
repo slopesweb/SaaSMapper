@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Download the active project's saved feature matrix as a localized UTF-8 CSV with quoted fields and spreadsheet formula protection.
+
 - Filter the coverage checklist to pending items while preserving hidden edits and saving every entry.
 
 - Star individual captures per project and profile. Combine **Favorites only** with other library filters and saved searches.
