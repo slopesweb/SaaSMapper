@@ -197,3 +197,23 @@ passed node --check. Playwright could not launch before or after the change
 because chromium_headless_shell-1200 and the system Chromium binary were
 missing. Real browser downloads and spreadsheet application behavior remain
 unverified.
+
+## 2026-12-21 · Checklist evidence
+
+Verified the isolated snapshot against feature/daily-improvements at
+0613ef9, including all 119 SHA-256 entries and the full Git tree. Spec Kit
+1.4.6 found the specification, plan and tasks for feature 007. Node.js
+24.24.0 passed npm ci --ignore-scripts --offline, npm test (28 tests)
+and npm run build.
+
+Three new synthetic tests cover distinct records sharing one image, hidden
+rows, optional IDs, unlinking, project and profile isolation, HTTP rejection
+without overwriting saved links, reusable templates, full restore and
+rollback on a foreign reference. A temporary simulated DOM connected to
+the local HTTP server exercised selection, preview metadata, replacement,
+filtered saving, switching projects, English and pt-BR, reload and unlinking.
+
+The extended keyboard and preview scenario passed node --check. Playwright
+could not start before or after the changes because chromium_headless_shell-1200
+was missing and the system Chromium launcher had no binary. Native keyboard
+behavior, image rendering and responsive layout remain unverified.

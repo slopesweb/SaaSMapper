@@ -1,7 +1,7 @@
 import { mkdir, readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { imageType, label, profilePath, writeAtomic } from './catalog.mjs';
+import { imageType, label, manifest, profilePath, writeAtomic } from './catalog.mjs';
 
 const defaults = fileURLToPath(new URL('../profiles/', import.meta.url));
 export const statuses = ['pending', 'captured', 'skipped', 'unavailable'];
@@ -39,7 +39,11 @@ export function validateProfile(id, input) {
     if (!statuses.includes(item.status)) throw new Error('Invalid coverage status');
     const note = optional(item.note, 200);
     if (['skipped', 'unavailable'].includes(item.status) && !note) throw new Error('Add a reason for skipped or unavailable coverage');
-    return {label: label(item.label), status: item.status, note};
+    const {captureId} = item;
+    if (captureId !== undefined && (typeof captureId !== 'string' || !/^[a-f0-9-]{36}$/.test(captureId))) {
+      throw new Error('Invalid capture reference');
+    }
+    return {label: label(item.label), status: item.status, note, ...(captureId ? {captureId} : {})};
   });
   const sessions = list(input.sessions, session => {
     profilePath('.', session.id);
@@ -86,15 +90,26 @@ export async function profiles(root) {
   return Promise.all([...ids].sort().map(id => profile(root, id)));
 }
 
+export function checkEvidence(checklist, ids) {
+  for (const {captureId} of checklist) {
+    if (captureId && !ids.has(captureId)) throw new Error('Capture not found in this profile');
+  }
+}
+
 export async function saveProfile(root, id, input) {
   const dir = profilePath(root, id);
   const data = validateProfile(id, {...await profile(root, id), ...input});
+  if (data.checklist.some(item => item.captureId)) {
+    // Only approved records enter the scoped manifest. Shared image hashes are not record IDs.
+    const {captures} = await manifest(root, id);
+    checkEvidence(data.checklist, new Set(captures.map(capture => capture.id)));
+  }
   await mkdir(dir, {recursive: true, mode: 0o700});
   await writeAtomic(join(dir, 'profile.json'), JSON.stringify(data, null, 2) + '\n');
   return data;
 }
 
 export function profileTemplate(data) {
-  const {sessions, ...definition} = data;
-  return {version: 1, ...definition};
+  const {sessions, checklist, ...definition} = data;
+  return {version: 1, ...definition, checklist: checklist.map(({captureId, ...item}) => item)};
 }

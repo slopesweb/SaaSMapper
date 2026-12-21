@@ -3,8 +3,9 @@ export const statuses = ['pending', 'captured', 'skipped', 'unavailable'];
 export function readChecklist(items) {
   // Filtering affects visibility only. Save every row in its original order.
   return Array.from(items.children, row => {
-    const [title, state, note] = row.querySelectorAll('input, select');
-    return {label: title.value, status: state.value, note: note.value};
+    const [title, state, note, evidence] = row.querySelectorAll('input, select');
+    return {label: title.value, status: state.value, note: note.value,
+      ...(evidence?.value ? {captureId: evidence.value} : {})};
   });
 }
 

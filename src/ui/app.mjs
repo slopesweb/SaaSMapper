@@ -75,6 +75,11 @@ function optionsFor(selector, choices, empty) {
 }
 
 function renderChoices(profile) {
+  // Format the record labels once per profile or language change.
+  listing.evidence = new Map(listing.data.captures.map((capture, index) => [
+    capture.id, {capture, text: '#' + (index + 1) + ' · ' + capture.title + ' · ' +
+      new Date(capture.capturedAt).toLocaleString(locale())}
+  ]).reverse());
   const sessions = profile.sessions.map(session => option(session.id, session.name));
   optionsFor($('#capture-session'), profile.sessions.filter(session => !session.closedAt)
     .map(session => option(session.id, session.name)), t.noSession);
@@ -177,6 +182,43 @@ function field(text, control) {
   return label;
 }
 
+function renderEvidence(row, selected) {
+  const [, select] = row.querySelectorAll('select');
+  const records = listing?.evidence ?? new Map();
+  select.replaceChildren(option('', records.size ? t.unlinked : t.noEvidenceChoices));
+  for (const [id, record] of records) select.append(option(id, record.text));
+  if (selected && !records.has(selected)) {
+    select.append(option(selected, t.missingEvidence));
+  }
+  select.disabled = !records.size && !selected;
+  select.value = selected;
+  previewEvidence(row, selected);
+}
+
+function previewEvidence(row, selected) {
+  const preview = row.querySelector('details');
+  const capture = listing?.evidence.get(selected)?.capture;
+  preview.hidden = !capture;
+  if (!capture) {
+    preview.replaceChildren();
+    preview.open = false;
+    return;
+  }
+  const img = node('img');
+  img.alt = capture.title;
+  img.loading = 'lazy';
+  img.src = base() + '/' + capture.file;
+  const description = [capture.title, capture.section, capture.feature, capture.capturedAt].filter(Boolean).join(' · ');
+  preview.replaceChildren(node('summary', t.previewEvidence), node('p', description), img);
+}
+
+function refreshEvidence() {
+  for (const row of items.children) {
+    const [, select] = row.querySelectorAll('select');
+    renderEvidence(row, select.value);
+  }
+}
+
 function addItem(item = {label: '', status: 'pending', note: ''}) {
   const row = node('fieldset');
   const title = node('input');
@@ -202,7 +244,11 @@ function addItem(item = {label: '', status: 'pending', note: ''}) {
   const fields = node('div');
   fields.className = 'fields';
   fields.append(field(t.label, title), field(t.status, state), field(t.note, note), remove);
-  row.append(node('legend', t.item), fields);
+  const evidence = node('select');
+  evidence.className = 'evidence';
+  row.append(node('legend', t.item), fields, field(t.evidence, evidence), node('details'));
+  renderEvidence(row, item.captureId ?? '');
+  evidence.addEventListener('change', () => previewEvidence(row, evidence.value));
   items.append(row);
   return title;
 }
@@ -242,7 +288,7 @@ async function load(id, {updateSettings = true} = {}) {
   optionsFor(filter, [...new Set(listing.data.captures.flatMap(c => c.tags ?? []))].sort().map(tag => option(tag)), t.allTags);
   renderChoices(result.profile);
   renderCards();
-  if (!updateSettings) return;
+  if (!updateSettings) return refreshEvidence();
   const fields = settings.elements;
   for (const key of ['name', 'website', 'documentation', 'environment']) fields[key].value = result.profile[key];
   for (const key of ['modules', 'categories']) fields[key].value = result.profile[key].join('\n');
@@ -256,6 +302,7 @@ async function load(id, {updateSettings = true} = {}) {
   for (const session of result.profile.sessions) addSession(session);
   items.replaceChildren();
   for (const item of result.profile.checklist) addItem(item);
+  items.hidden = false;
   coverage.render();
 }
 
@@ -375,6 +422,7 @@ async function chooseProject(id) {
   projects.value = id;
   current = undefined;
   listing = undefined;
+  items.replaceChildren();
   coverage.reset();
   favoritesOnly.checked = false;
   for (const control of Object.values(searchControls)) control.value = '';
@@ -512,6 +560,7 @@ $('#profile-import').addEventListener('change', run(async event => {
 }));
 picker.addEventListener('change', run(async () => {
   clearDraft();
+  items.hidden = true;
   await load(picker.value);
 }));
 for (const select of [filter, $('#filter-session'), $('#filter-device'), $('#filter-extent')]) {
@@ -636,9 +685,9 @@ draft.addEventListener('submit', run(async event => {
       tags: fields.get('tags').split(',').map(tag => tag.trim()).filter(Boolean),
       image: await encode(draftBlob)
     });
-    if (projectId !== selected) return;
+    if (projectId !== selected || picker.value !== id || current !== id) return;
     if (expected === revision) clearDraft();
-    await load(picker.value, {updateSettings: false});
+    await load(id, {updateSettings: false});
     await updateStats();
     announce(t.saved);
   } finally {
@@ -745,15 +794,15 @@ $('#language').addEventListener('change', run(async () => {
   if (current) {
     renderChoices(listing.profile);
     renderCards();
-    for (const row of items.querySelectorAll('select')) {
-      const value = row.value;
-      row.replaceChildren(...statuses.map(status => option(status, t[status])));
-      row.value = value;
-    }
+    refreshEvidence();
     for (const legend of items.querySelectorAll('legend')) legend.textContent = t.item;
     for (const row of items.querySelectorAll('fieldset')) {
+      const state = row.querySelector('select');
+      const value = state.value;
+      state.replaceChildren(...statuses.map(status => option(status, t[status])));
+      state.value = value;
       const fields = row.querySelectorAll('label');
-      for (const [index, key] of ['label', 'status', 'note'].entries()) fields[index].firstChild.textContent = t[key];
+      for (const [index, key] of ['label', 'status', 'note', 'evidence'].entries()) fields[index].firstChild.textContent = t[key];
       row.querySelector('button').textContent = t.remove;
     }
     for (const row of $('#sessions').children) {

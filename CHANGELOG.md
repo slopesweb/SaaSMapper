@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Link each checklist item to an approved capture in the same project and profile. Preview or clear the link independently of coverage status. Backups preserve links and reusable templates omit them.
+
 - Download the active project's saved feature matrix as a localized UTF-8 CSV with quoted fields and spreadsheet formula protection.
 
 - Filter the coverage checklist to pending items while preserving hidden edits and saving every entry.

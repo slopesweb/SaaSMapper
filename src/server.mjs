@@ -85,7 +85,9 @@ export function catalogServer({root = storageRoot(), brand = 'Visual Catalog'} =
       }
       if (request.method === 'POST' && path === '/api/profile-import') {
         const input = await readJson(request, 2 * 1024 * 1024);
-        if (input.version !== 1) throw new Error('Invalid profile template');
+        if (input.version !== 1 || (Array.isArray(input.checklist) && input.checklist.some(item => item?.captureId !== undefined))) {
+          throw new Error('Invalid profile template');
+        }
         if ((await profiles(localRoot)).some(profile => profile.id === input.id)) throw new Error('That profile already exists');
         return send(await saveProfile(localRoot, input.id, {...input, sessions: []}));
       }

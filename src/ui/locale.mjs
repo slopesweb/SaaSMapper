@@ -1,6 +1,8 @@
 import { messages as english } from './messages.mjs';
 
 const brazilian = {
+  evidence: 'Captura aprovada', unlinked: 'Sem captura vinculada', previewEvidence: 'Ver captura vinculada',
+  noEvidenceChoices: 'Salve uma captura aprovada primeiro', missingEvidence: 'Captura indisponível',
   noPending: 'Nenhum item pendente neste checklist.',
   favorite: 'Favorito', favoriteAdded: 'Adicionado aos favoritos.', favoriteRemoved: 'Removido dos favoritos.',
   favoriteError: 'Não foi possível atualizar o favorito. Recarregue o perfil e tente novamente.',
@@ -133,6 +135,8 @@ const shell = {
 };
 
 const errors = {
+  'Invalid capture reference': 'Referência de captura inválida.',
+  'Capture not found in this profile': 'Captura não encontrada neste perfil.',
   'Search name already used': 'Já existe uma busca com esse nome neste projeto.',
   'Search not found': 'Busca não encontrada.',
   'Local storage error': 'Erro no armazenamento local.',

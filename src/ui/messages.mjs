@@ -1,5 +1,7 @@
 // Replace this dictionary and translate the HTML shell to add a locale.
 export const messages = {
+  evidence: 'Approved capture', unlinked: 'No capture linked', previewEvidence: 'Preview linked capture',
+  noEvidenceChoices: 'Save an approved capture first', missingEvidence: 'Capture unavailable',
   noPending: 'No pending items in this checklist.',
   favorite: 'Favorite', favoriteAdded: 'Added to favorites.', favoriteRemoved: 'Removed from favorites.',
   favoriteError: 'Could not update this favorite. Reload the profile and try again.',

@@ -73,6 +73,17 @@ checklist, including hidden entries. Clear the checkbox to see all entries.
 Changing projects or profiles clears the filter. Reports always use the
 full saved checklist.
 
+Each checklist row has an optional **Approved capture** selector. Choose
+one saved record from this profile in the active project. The newest comes
+first. The record number distinguishes identical titles and images. Expand
+**Preview linked capture** to check the screenshot, then **Save profile**.
+Select **No capture linked** and save to remove the reference. Linking
+leaves the status unchanged and unlinking leaves the screenshot intact.
+
+The profile stores the record ID in the optional `captureId` field. Full
+project backups preserve links. Project JSON and the ZIP's profile data
+include the IDs. Reusable templates omit links and cannot import them.
+
 Review coverage manually. Items can be pending, captured, skipped or
 unavailable. Skipped and unavailable items require a reason. The project feature
 matrix matches checklist labels across profiles using canonical Unicode text and

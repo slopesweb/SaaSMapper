@@ -87,6 +87,17 @@ try {
   await page.getByText('Screenshot stored locally.').waitFor();
   await page.getByRole('heading', {name: 'Annotated synthetic account'}).waitFor();
 
+  const evidence = page.getByRole('combobox', {name: 'Approved capture', exact: true}).first();
+  await evidence.press('ArrowDown');
+  const linkedId = await evidence.inputValue();
+  assert.ok(linkedId);
+  await page.getByText('Preview linked capture', {exact: true}).press('Enter');
+  await page.locator('#items details[open] img').scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => document.querySelector('#items details[open] img')?.naturalWidth > 0);
+  await page.getByRole('button', {name: 'Save profile'}).press('Enter');
+  await page.getByText('Profile saved.').waitFor();
+  assert.equal(await evidence.inputValue(), linkedId);
+
   const only = page.getByRole('checkbox', {name: 'Favorites only'});
   const favorite = page.getByRole('button', {name: 'Favorite · Annotated synthetic account'});
   assert.equal(await favorite.getAttribute('aria-pressed'), 'false');
@@ -137,6 +148,14 @@ try {
   await page.locator('#search-list').selectOption(savedId);
   await page.getByRole('heading', {name: 'Annotated synthetic account'}).waitFor();
   await page.locator('#language').selectOption('pt-BR');
+  const evidencePt = page.getByRole('combobox', {name: 'Captura aprovada', exact: true}).first();
+  assert.equal(await evidencePt.inputValue(), linkedId);
+  await page.getByText('Ver captura vinculada', {exact: true}).waitFor();
+  await evidencePt.press('Home');
+  assert.equal(await evidencePt.inputValue(), '');
+  assert.equal(await page.locator('#items details img').count(), 0);
+  await evidencePt.press('ArrowDown');
+  assert.equal(await evidencePt.inputValue(), linkedId);
   const csvPt = page.getByRole('link', {name: 'Baixar matriz de funcionalidades (CSV)'});
   const [download] = await Promise.all([page.waitForEvent('download'), csvPt.press('Enter')]);
   assert.equal(download.suggestedFilename(), 'feature-matrix.csv');
@@ -171,11 +190,15 @@ try {
   const base = origin + '/api/project/synthetic-project';
   const profile = await (await page.request.get(base + '/profiles/' + profileId + '/profile.json')).json();
   assert.deepEqual(profile.checklist.map(item => item.status), ['captured', 'skipped', 'pending']);
+  assert.ok(profile.checklist.every(item => !Object.hasOwn(item, 'captureId')));
   assert.deepEqual(profile.modules, ['Overview', 'Search']);
   assert.equal(profile.logo, image.toString('base64'));
   assert(!Object.hasOwn(profile, 'sessions'));
   const scoped = await (await page.request.get(base + '/report.json')).json();
-  const record = scoped.entries.find(entry => entry.profile.id === profileId).data.captures[0];
+  const savedEntry = scoped.entries.find(entry => entry.profile.id === profileId);
+  const record = savedEntry.data.captures[0];
+  assert.equal(record.id, linkedId);
+  assert.equal(savedEntry.profile.checklist[0].captureId, linkedId);
   assert.deepEqual(record.annotations, [{x: 0, y: 0, text: 'Synthetic marker'}]);
   const annotated = Buffer.from(await (await page.request.get(base + '/profiles/' + profileId + '/' + record.file)).body());
   assert.notDeepEqual(annotated, fixture);

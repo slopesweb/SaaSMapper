@@ -42,5 +42,8 @@ textarea { font: inherit; min-height: 4rem; max-width: 100%; box-sizing: border-
 .statistics dd { margin: 0; font-size: 1.5rem; font-weight: 700; }
 #matrix { overflow: auto; }
 #matrix th, #matrix td { padding: .6rem; text-align: start; border-bottom: 1px solid #627b8a; }
+#items .evidence { width: 100%; min-width: 0; }
+#items .fields { margin-bottom: .5rem; }
+#items details { margin-top: .5rem; }
 #sessions { display: grid; gap: .5rem; margin-bottom: .5rem; }
 .fields > *, .toolbar > * { min-width: 0; max-width: 100%; }
