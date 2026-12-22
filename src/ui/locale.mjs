@@ -3,6 +3,7 @@ import { messages as english } from './messages.mjs';
 const brazilian = {
   evidence: 'Captura aprovada', unlinked: 'Sem captura vinculada', previewEvidence: 'Ver captura vinculada',
   noEvidenceChoices: 'Salve uma captura aprovada primeiro', missingEvidence: 'Captura indisponível',
+  evidenceReview: count => `Itens capturados que precisam de vínculo: ${count}. Este filtro verifica apenas a documentação.`,
   noPending: 'Nenhum item pendente neste checklist.',
   favorite: 'Favorito', favoriteAdded: 'Adicionado aos favoritos.', favoriteRemoved: 'Removido dos favoritos.',
   favoriteError: 'Não foi possível atualizar o favorito. Recarregue o perfil e tente novamente.',
@@ -42,6 +43,7 @@ const brazilian = {
 };
 
 const shell = {
+  'Captured without linked evidence': 'Capturados sem evidência vinculada',
   'Pending only': 'Somente pendentes',
   'Favorites only': 'Somente favoritos',
   'Saved searches': 'Buscas salvas',

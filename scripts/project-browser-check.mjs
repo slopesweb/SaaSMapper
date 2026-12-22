@@ -87,15 +87,27 @@ try {
   await page.getByText('Screenshot stored locally.').waitFor();
   await page.getByRole('heading', {name: 'Annotated synthetic account'}).waitFor();
 
+  const unlinked = page.getByRole('checkbox', {name: 'Captured without linked evidence'});
+  await pending.press('Space');
+  await unlinked.press('Space');
+  assert.equal(await pending.isChecked(), false);
+  assert.equal(await visibleLabels.inputValue(), 'Lookup');
+  await page.getByText('Captured items needing a link: 1.', {exact: false}).waitFor();
   const evidence = page.getByRole('combobox', {name: 'Approved capture', exact: true}).first();
   await evidence.press('ArrowDown');
   const linkedId = await evidence.inputValue();
   assert.ok(linkedId);
+  await page.getByText('Captured items needing a link: 0.', {exact: false}).waitFor();
+  assert.equal(await visibleLabels.inputValue(), 'Lookup');
   await page.getByText('Preview linked capture', {exact: true}).press('Enter');
   await page.locator('#items details[open] img').scrollIntoViewIfNeeded();
   await page.waitForFunction(() => document.querySelector('#items details[open] img')?.naturalWidth > 0);
   await page.getByRole('button', {name: 'Save profile'}).press('Enter');
   await page.getByText('Profile saved.').waitFor();
+  assert.ok(await unlinked.isChecked());
+  assert.equal(await visibleLabels.count(), 0);
+  await unlinked.press('Space');
+  assert.equal(await visibleLabels.count(), 3);
   assert.equal(await evidence.inputValue(), linkedId);
 
   const only = page.getByRole('checkbox', {name: 'Favorites only'});
@@ -154,6 +166,10 @@ try {
   await evidencePt.press('Home');
   assert.equal(await evidencePt.inputValue(), '');
   assert.equal(await page.locator('#items details img').count(), 0);
+  const unlinkedPt = page.getByRole('checkbox', {name: 'Capturados sem evidência vinculada'});
+  await unlinkedPt.press('Space');
+  assert.equal(await page.getByRole('textbox', {name: 'Nome do item'}).inputValue(), 'Lookup');
+  await page.getByText('Itens capturados que precisam de vínculo: 1.', {exact: false}).waitFor();
   await evidencePt.press('ArrowDown');
   assert.equal(await evidencePt.inputValue(), linkedId);
   const csvPt = page.getByRole('link', {name: 'Baixar matriz de funcionalidades (CSV)'});
@@ -165,6 +181,7 @@ try {
   assert.doesNotMatch(csv, /Annotated synthetic account/);
   const pendingPt = page.getByRole('checkbox', {name: 'Somente pendentes'});
   await pendingPt.press('Space');
+  assert.equal(await unlinkedPt.isChecked(), false);
   assert.equal(await page.getByRole('textbox', {name: 'Nome do item'}).inputValue(), 'Revisão');
   await pendingPt.press('Space');
   const onlyPt = page.getByRole('checkbox', {name: 'Somente favoritos'});

@@ -2,6 +2,7 @@
 export const messages = {
   evidence: 'Approved capture', unlinked: 'No capture linked', previewEvidence: 'Preview linked capture',
   noEvidenceChoices: 'Save an approved capture first', missingEvidence: 'Capture unavailable',
+  evidenceReview: count => `Captured items needing a link: ${count}. This filter checks documentation only.`,
   noPending: 'No pending items in this checklist.',
   favorite: 'Favorite', favoriteAdded: 'Added to favorites.', favoriteRemoved: 'Removed from favorites.',
   favoriteError: 'Could not update this favorite. Reload the profile and try again.',

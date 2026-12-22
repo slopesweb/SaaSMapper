@@ -7,32 +7,40 @@ import { coverageFilter, readChecklist } from '../src/ui/coverage.mjs';
 import { messages } from '../src/ui/messages.mjs';
 import { profile, saveProfile } from '../src/profiles.mjs';
 
-function row(label, status = 'pending', note = '') {
+function row(label, status = 'pending', note = '', captureId = '') {
   const controls = [{value: label}, {value: status}, {value: note}];
+  const evidence = {value: captureId};
   const fieldset = {
     querySelector: () => controls[1],
-    querySelectorAll: () => controls,
-    contains: target => controls.includes(target)
+    querySelectorAll: selector => selector === 'select' ? [controls[1], evidence] : [...controls, evidence],
+    contains: target => controls.includes(target) || target === evidence
   };
-  for (const control of controls) {
+  for (const control of [...controls, evidence]) {
     control.closest = () => fieldset;
-    control.matches = selector => selector === 'select' && control === controls[1];
+    control.matches = selector => selector === 'select' && (control === controls[1] || control === evidence);
   }
   return fieldset;
 }
 
-function editor(children) {
+function editor(children, ids = new Set()) {
   const listeners = {};
   const items = {children, addEventListener(type, handler) { listeners[type] = handler; }};
   const toggle = new EventTarget();
   const counts = {};
-  const filter = coverageFilter(items, toggle, counts, messages);
+  const unlinked = new EventTarget();
+  const filter = coverageFilter({
+    items, pending: toggle, unlinked, counts, messages, hasCapture: id => ids.has(id)
+  });
   filter.reset();
   function check(value) {
     toggle.checked = value;
     toggle.dispatchEvent(new Event('change'));
   }
-  return {items, toggle, counts, filter, listeners, check};
+  function review(value) {
+    unlinked.checked = value;
+    unlinked.dispatchEvent(new Event('change'));
+  }
+  return {items, toggle, unlinked, counts, filter, listeners, check, review};
 }
 
 test('filtering and saving preserve order, duplicate labels, edits and all four states', async t => {
@@ -105,4 +113,66 @@ test('a pressed save button stays in place until click dispatch', () => {
   assert.equal(rowInProgress.hidden, false);
   items.ownerDocument.dispatchEvent(new Event('click'));
   assert.equal(rowInProgress.hidden, true);
+});
+
+test('evidence review includes only captured rows without a current record and preserves every draft', () => {
+  const rows = [
+    row('Same', 'captured', 'Linked', 'local'), row('Same', 'captured', 'Legacy'),
+    row('Stale', 'captured', '', 'missing'), row('Pending'),
+    row('Skipped', 'skipped', 'Outside scope'), row('Unavailable', 'unavailable', 'Demo')
+  ];
+  const {review, counts, check, toggle, unlinked, filter} = editor(rows, new Set(['local']));
+  const before = readChecklist({children: rows});
+  check(true);
+  review(true);
+  assert.equal(toggle.checked, false);
+  assert.deepEqual(rows.map(item => item.hidden), [true, false, false, true, true, true]);
+  assert.equal(counts.textContent, messages.evidenceReview(2));
+  check(true);
+  assert.equal(unlinked.checked, false);
+  assert.deepEqual(rows.map(item => item.hidden), [true, true, true, false, true, true]);
+  review(true);
+  review(false);
+  assert.ok(rows.every(item => !item.hidden));
+  review(true);
+  filter.reset();
+  assert.equal(unlinked.checked, false);
+  assert.ok(rows.every(item => !item.hidden));
+  assert.deepEqual(readChecklist({children: rows}), before);
+});
+
+test('link changes update the count immediately and keep focus inside the edited row until exit', () => {
+  const draft = row('Review', 'captured');
+  const {review, counts, listeners} = editor([draft], new Set(['local']));
+  const [state, evidence] = draft.querySelectorAll('select');
+  review(true);
+  evidence.value = 'local';
+  listeners.change({target: evidence});
+  assert.equal(counts.textContent, messages.evidenceReview(0));
+  listeners.focusout({target: evidence, relatedTarget: state});
+  assert.equal(draft.hidden, false);
+  evidence.value = '';
+  listeners.change({target: evidence});
+  assert.equal(counts.textContent, messages.evidenceReview(1));
+  state.value = 'pending';
+  listeners.change({target: state});
+  listeners.focusout({target: state, relatedTarget: null});
+  assert.equal(draft.hidden, true);
+  assert.equal(counts.textContent, messages.evidenceReview(0));
+});
+
+test('review rechecks record availability and reveals invalid fields even with zero matches', () => {
+  const ids = new Set();
+  const captured = row('Review', 'captured', '', 'record');
+  const skipped = row('Reason required', 'skipped');
+  const {review, counts, filter, unlinked, listeners} = editor([captured, skipped], ids);
+  review(true);
+  assert.equal(captured.hidden, false);
+  ids.add('record');
+  filter.render();
+  assert.equal(captured.hidden, true);
+  assert.equal(counts.textContent, messages.evidenceReview(0));
+  listeners.invalid({target: skipped.querySelectorAll()[2]});
+  assert.equal(unlinked.checked, false);
+  assert.equal(skipped.hidden, false);
 });

@@ -131,7 +131,10 @@
           <div id="sessions"></div>
           <button id="new-session" type="button">Add capture session</button>
         </fieldset>
-        <label class="check"><input id="pending-only" type="checkbox" aria-controls="items"> Pending only</label>
+        <div class="toolbar">
+          <label class="check"><input id="pending-only" type="checkbox" aria-controls="items"> Pending only</label>
+          <label class="check"><input id="unlinked-only" type="checkbox" aria-controls="items"> Captured without linked evidence</label>
+        </div>
         <p id="counts" role="status"></p>
         <div id="items"></div>
         <div class="toolbar"><button id="add-item" type="button">Add checklist item</button><button type="submit">Save profile</button></div>

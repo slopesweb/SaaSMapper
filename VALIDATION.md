@@ -217,3 +217,23 @@ The extended keyboard and preview scenario passed node --check. Playwright
 could not start before or after the changes because chromium_headless_shell-1200
 was missing and the system Chromium launcher had no binary. Native keyboard
 behavior, image rendering and responsive layout remain unverified.
+
+## 2026-12-22 · Captured items without linked evidence
+
+The isolated snapshot matched feature/daily-improvements at c407893,
+including the full Git tree and all 123 SHA-256 entries. Spec Kit 1.4.6
+found the specification, plan and tasks for feature 008. Node.js 24.24.0
+passed npm ci --ignore-scripts --offline, npm test (31 tests) and
+npm run build.
+
+All seven coverage filter tests passed. Three new synthetic cases cover
+missing and unresolved links, valid records, all four statuses, filter
+switching, draft preservation, focus transitions, refreshed records and
+validation recovery. A temporary simulated DOM using the real loopback
+server checked both languages, filtered saves, creating a pending item,
+project switching, and the zero-result count.
+
+The expanded Playwright script passed node --check. Both launch attempts
+stopped before the browser opened because chromium_headless_shell-1200
+was missing and the system Chromium launcher had no executable. Native
+keyboard behavior, screen layout and image rendering remain unverified.

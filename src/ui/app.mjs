@@ -13,7 +13,11 @@ const favoritesOnly = $('#favorites-only');
 const settings = $('#settings');
 const counts = $('#counts');
 const items = $('#items');
-const coverage = coverageFilter(items, $('#pending-only'), counts, t);
+const unlinked = $('#unlinked-only');
+const coverage = coverageFilter({
+  items, pending: $('#pending-only'), unlinked, counts, messages: t,
+  hasCapture: id => listing?.evidence.has(id)
+});
 const devices = ['unspecified', 'desktop', 'tablet', 'mobile'];
 const extents = ['unspecified', 'viewport', 'full-page'];
 let current;
@@ -288,7 +292,11 @@ async function load(id, {updateSettings = true} = {}) {
   optionsFor(filter, [...new Set(listing.data.captures.flatMap(c => c.tags ?? []))].sort().map(tag => option(tag)), t.allTags);
   renderChoices(result.profile);
   renderCards();
-  if (!updateSettings) return refreshEvidence();
+  if (!updateSettings) {
+    refreshEvidence();
+    coverage.render();
+    return;
+  }
   const fields = settings.elements;
   for (const key of ['name', 'website', 'documentation', 'environment']) fields[key].value = result.profile[key];
   for (const key of ['modules', 'categories']) fields[key].value = result.profile[key].join('\n');
@@ -582,7 +590,9 @@ $('#new-session').addEventListener('click', () => addSession({
 }).focus());
 $('#add-item').addEventListener('click', () => {
   const title = addItem();
-  coverage.render();
+  // New rows start pending and must be visible for editing.
+  if (unlinked.checked) coverage.reset();
+  else coverage.render();
   title.focus();
 });
 settings.addEventListener('submit', run(async event => {

@@ -9,33 +9,53 @@ export function readChecklist(items) {
   });
 }
 
-export function coverageFilter(items, toggle, counts, messages) {
+export function coverageFilter({items, pending, unlinked, counts, messages, hasCapture}) {
+  function matches(row, status) {
+    if (pending.checked) return status === 'pending';
+    if (!unlinked.checked) return true;
+    if (status !== 'captured') return false;
+    const [, evidence] = row.querySelectorAll('select');
+    return !evidence.value || !hasCapture(evidence.value);
+  }
+
   function render(editing) {
     const totals = Object.fromEntries(statuses.map(status => [status, 0]));
+    let matched = 0;
     for (const row of items.children) {
       const status = row.querySelector('select').value;
       totals[status]++;
-      row.hidden = toggle.checked && status !== 'pending' && row !== editing;
+      const match = matches(row, status);
+      if (match) matched++;
+      row.hidden = !match && row !== editing;
     }
-    counts.textContent = toggle.checked && !totals.pending
-      ? messages.noPending
-      : statuses.map(status => `${messages[status]}: ${totals[status]}`).join(' · ');
+    if (unlinked.checked) {
+      counts.textContent = messages.evidenceReview(matched);
+    } else if (pending.checked && !totals.pending) {
+      counts.textContent = messages.noPending;
+    } else {
+      counts.textContent = statuses.map(status => `${messages[status]}: ${totals[status]}`).join(' · ');
+    }
   }
 
   function reset() {
-    toggle.checked = false;
+    pending.checked = unlinked.checked = false;
     render();
   }
 
-  toggle.addEventListener('change', () => render());
+  for (const [active, other] of [[pending, unlinked], [unlinked, pending]]) {
+    active.addEventListener('change', () => {
+      if (active.checked) other.checked = false;
+      render();
+    });
+  }
   // Allow keyboard users to finish the note before hiding a changed row.
   items.addEventListener('change', event => {
     if (event.target.matches('select')) render(event.target.closest('fieldset'));
   });
   items.addEventListener('focusout', event => {
     const row = event.target.closest('fieldset');
-    if (!toggle.checked || !row || row.contains(event.relatedTarget)) return;
-    if (row.querySelector('select').value === 'pending') return;
+    if (!row || row.contains(event.relatedTarget)) return;
+    if (matches(row, row.querySelector('select').value)) return;
     // Avoid moving a pressed button (such as Save) before its click fires.
     if (event.relatedTarget?.matches(':active')) {
       items.ownerDocument.addEventListener('click', () => render(), {once: true, capture: true});

@@ -73,6 +73,16 @@ checklist, including hidden entries. Clear the checkbox to see all entries.
 Changing projects or profiles clears the filter. Reports always use the
 full saved checklist.
 
+Choose **Captured without linked evidence** to review items marked
+**Captured** that have no linked record or whose record is unavailable
+in this profile. This checks documentation only. A missing link says
+nothing about feature availability. The count updates as you edit. Once
+you link a record, the item stays visible until you leave the row.
+
+The two filters are mutually exclusive. Press Space to switch the focused
+checkbox on or off. Adding a new pending item clears the evidence filter
+so you can edit the new row. Save the profile to keep your changes.
+
 Each checklist row has an optional **Approved capture** selector. Choose
 one saved record from this profile in the active project. The newest comes
 first. The record number distinguishes identical titles and images. Expand
@@ -92,8 +102,8 @@ that label.
 
 Save your edits, then choose **Compare screenshots** → **Download feature
 matrix (CSV)**. The local file `feature-matrix.csv` includes all saved
-checklist statuses and notes for the active project, even when **Pending
-only** is checked. It excludes screenshots and their metadata. Review notes
+checklist statuses and notes for the active project, even when a coverage
+filter is active. It excludes screenshots and their metadata. Review notes
 before sharing. Repeated statuses for a feature share one cell.
 
 Import as UTF-8 with a comma delimiter and double quotes. For spreadsheets
