@@ -237,3 +237,27 @@ The expanded Playwright script passed node --check. Both launch attempts
 stopped before the browser opened because chromium_headless_shell-1200
 was missing and the system Chromium launcher had no executable. Native
 keyboard behavior, screen layout and image rendering remain unverified.
+
+## 2026-12-24 · Markdown review checklist
+
+The isolated checkout matched the Git tree at 6e0e98b on
+feature/daily-improvements and all 126 original SHA-256 entries. Verified
+the installed Spec Kit 1.4.6 files and feature 009 prerequisites. Node.js
+24.24.0 passed npm ci --ignore-scripts --offline, npm test (35 tests)
+and npm run build.
+
+Four new tests cover task selection, duplicate labels, missing and foreign
+references, both languages, escaped Markdown and HTML, empty output,
+project isolation, origin checks and excluded content.
+
+A temporary offscreen Qt WebEngine 5.15.2 browser used the loopback server
+with synthetic projects. The test harness supplied Object.hasOwn,
+replaceChildren and toReversed for the older engine. Checked both link
+labels and responses, switched projects and activated the Portuguese link
+with Enter. The saved review-checklist.md matched the expected UTF-8 bytes.
+No browser harness or compatibility code ships with the application.
+
+The expanded Playwright scenario passed node --check. Both launch attempts
+stopped before startup because chromium_headless_shell-1200 was missing
+and the system Chromium launcher had no executable. The full walkthrough
+and visual layout in a current browser remain unverified.

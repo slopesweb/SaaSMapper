@@ -58,6 +58,24 @@ export function csvMatrix(entries, language) {
 const md = value => String(value).replace(/[&<>]/g, char => escape(char))
   .replace(/[\\`*_{}\[\]()#+.!|~-]/g, '\\$&').replace(/[\r\n]+/g, ' ');
 
+export function reviewChecklist(entries, language) {
+  const copy = reportLanguage(language);
+  const sections = [];
+  for (const {profile, data} of entries) {
+    const ids = new Set(data.captures.map(capture => capture.id));
+    const tasks = [];
+    for (const {label, status, captureId} of profile.checklist) {
+      if (status === 'pending') {
+        tasks.push('- [ ] ' + copy.reviewPending + ' — ' + md(label));
+      } else if (status === 'captured' && (!captureId || !ids.has(captureId))) {
+        tasks.push('- [ ] ' + copy.linkEvidence + ' — ' + md(label));
+      }
+    }
+    if (tasks.length) sections.push('## ' + md(profile.name) + '\n\n' + tasks.join('\n'));
+  }
+  return '# ' + copy.reviewTitle + '\n\n' + (sections.join('\n\n') || copy.noTasks) + '\n';
+}
+
 export function markdownReport(brand, entries, language) {
   const copy = reportLanguage(language);
   const columns = entries.map(({profile}) => profile);

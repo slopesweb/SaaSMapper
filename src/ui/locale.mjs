@@ -128,6 +128,7 @@ const shell = {
   'Compare screenshots': 'Comparar capturas',
   'Load screenshots for comparison': 'Carregar capturas para comparação',
   'Download feature matrix (CSV)': 'Baixar matriz de funcionalidades (CSV)',
+  'Download review checklist (Markdown)': 'Baixar checklist de revisão (Markdown)',
   'Download Markdown report': 'Baixar relatório Markdown',
   'Download project JSON': 'Baixar JSON do projeto',
   'Download portable report ZIP': 'Baixar relatório portátil em ZIP',

@@ -112,6 +112,18 @@ a UTF-8 BOM and uses the interface language for status names and the first
 column header. Formula-like cells receive a leading apostrophe, which some
 readers display. Import columns as text to preserve labels such as 001.
 
+For a task list, save your edits and choose **Compare screenshots** →
+**Download review checklist (Markdown)**. Open `review-checklist.md` in a
+Markdown editor. Each profile with open work has its own section. Review
+pending items even when a capture is linked. For captured items, link an
+approved capture if the reference is missing or no longer resolves in that
+profile. Skipped and unavailable items stay out of the list.
+
+The file uses all saved checklists in the current project regardless of
+filters. It contains profile names and item labels. Notes, images and capture
+details stay local. An empty list says nothing about feature availability.
+Checking a box in the file leaves the project unchanged.
+
 Select left and right screenshots for human comparison. An identical SHA-256
 indicates equality of stored bytes. The ZIP contains per-profile HTML/JSON,
 image assets, Markdown and the matrix. HTML, Markdown, and ZIP report labels

@@ -179,6 +179,11 @@ try {
   assert.ok(csv.startsWith('\uFEFF"Funcionalidade",'));
   assert.match(csv, /"Revisão",.*"Pendente"/);
   assert.doesNotMatch(csv, /Annotated synthetic account/);
+  const reviewPt = page.getByRole('link', {name: 'Baixar checklist de revisão (Markdown)'});
+  const [checklist] = await Promise.all([page.waitForEvent('download'), reviewPt.press('Enter')]);
+  assert.equal(checklist.suggestedFilename(), 'review-checklist.md');
+  assert.equal(await readFile(await checklist.path(), 'utf8'),
+    '# Checklist de revisão\n\n## Synthetic Platform\n\n- [ ] Revisar item pendente — Revisão\n');
   const pendingPt = page.getByRole('checkbox', {name: 'Somente pendentes'});
   await pendingPt.press('Space');
   assert.equal(await unlinkedPt.isChecked(), false);
@@ -200,6 +205,8 @@ try {
   await page.getByText('Busca excluída.', {exact: true}).waitFor();
   assert.equal(await page.locator('#search-list option').count(), 1);
   await page.locator('#language').selectOption('en-US');
+  const reviewEn = page.getByRole('link', {name: 'Download review checklist (Markdown)'});
+  assert.equal(await reviewEn.getAttribute('href'), '/api/project/synthetic-project/review-checklist.md?lang=en-US');
   const csvEn = page.getByRole('link', {name: 'Download feature matrix (CSV)'});
   assert.equal(await csvEn.getAttribute('href'), '/api/project/synthetic-project/matrix.csv?lang=en-US');
   await page.getByRole('button', {name: 'Load screenshots for comparison'}).click();

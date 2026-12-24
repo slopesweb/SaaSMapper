@@ -7,7 +7,7 @@ import { pathToFileURL } from 'node:url';
 import { addCapture, imageLimit, label, manifest, profilePath, render } from './catalog.mjs';
 import { backupLimit, backupProject, restoreProject } from './backup.mjs';
 import { createProject, project, projectRoot, projects, renameProject, storageRoot } from './workspace.mjs';
-import { coverageMatrix, csvMatrix, duplicateGroups, markdownReport, portableReport, review } from './report.mjs';
+import { coverageMatrix, csvMatrix, duplicateGroups, markdownReport, portableReport, review, reviewChecklist } from './report.mjs';
 import { logoBytes, profile, profiles, profileTemplate, saveProfile } from './profiles.mjs';
 
 const assets = new Map([
@@ -91,9 +91,13 @@ export function catalogServer({root = storageRoot(), brand = 'Visual Catalog'} =
         if ((await profiles(localRoot)).some(profile => profile.id === input.id)) throw new Error('That profile already exists');
         return send(await saveProfile(localRoot, input.id, {...input, sessions: []}));
       }
-      if (request.method === 'GET' && ['/api/review', '/api/report.json', '/api/report.md'].includes(path)) {
+      if (request.method === 'GET' && ['/api/review', '/api/report.json', '/api/report.md', '/api/review-checklist.md'].includes(path)) {
         const entries = await review(localRoot);
-        if (path.endsWith('.md')) return send(markdownReport(brand, entries, language), 'text/markdown');
+        if (path === '/api/review-checklist.md') {
+          response.setHeader('Content-Disposition', 'attachment; filename="review-checklist.md"');
+          return send(reviewChecklist(entries, language), 'text/markdown');
+        }
+        if (path === '/api/report.md') return send(markdownReport(brand, entries, language), 'text/markdown');
         return send({entries, duplicates: duplicateGroups(entries), matrix: coverageMatrix(entries)});
       }
       if (request.method === 'GET' && path === '/api/matrix.csv') {
