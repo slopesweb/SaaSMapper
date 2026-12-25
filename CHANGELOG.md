@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Synchronize vertical scrolling between two tall screenshots. Scroll either pane by keyboard or pointer to compare relative positions across different page heights.
+
 - Download a Markdown review checklist grouped by profile for the active project. Separate pending reviews from captured items that need an evidence link.
 
 - Filter captured checklist items that need an evidence link. The count follows draft edits and the filter leaves coverage statuses and reports unchanged.

@@ -125,6 +125,9 @@ const shell = {
   'Add capture session': 'Adicionar sessão de captura',
   'Add checklist item': 'Adicionar item ao checklist',
   'Save profile': 'Salvar perfil',
+  'Synchronize scrolling': 'Sincronizar rolagem',
+  'Choose two tall screenshots. Scroll either pane with the arrow keys to compare relative positions.':
+    'Escolha duas capturas altas. Use as setas em qualquer painel para comparar posições relativas.',
   'Compare screenshots': 'Comparar capturas',
   'Load screenshots for comparison': 'Carregar capturas para comparação',
   'Download feature matrix (CSV)': 'Baixar matriz de funcionalidades (CSV)',

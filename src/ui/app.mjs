@@ -1,3 +1,4 @@
+import { comparisonScroll } from './comparison-scroll.mjs';
 import { coverageFilter, readChecklist, statuses } from './coverage.mjs';
 import { restoreFilters } from './library-searches.mjs';
 import { annotate, captureFrame, redact } from './capture.mjs';
@@ -27,6 +28,7 @@ let previewUrl;
 let revision = 0;
 let projectId = 'default';
 let projectList = [];
+let disconnectScroll;
 let annotations = [];
 
 function announce(message) {
@@ -440,6 +442,8 @@ async function chooseProject(id) {
   syncSearches();
   clearDraft();
   renderCards();
+  disconnectScroll?.();
+  disconnectScroll = undefined;
   $('#comparison-content').hidden = true;
   $('#comparison-panes').replaceChildren();
   $('#rename-project').disabled = id === 'default';
@@ -735,6 +739,7 @@ $('#load-comparison').addEventListener('click', run(async () => {
   const choices = entries.flatMap(({profile, data}) => data.captures.map(capture => ({profile, capture})));
   const panes = $('#comparison-panes');
   const selected = [...panes.querySelectorAll('select')].map(select => select.value);
+  disconnectScroll?.();
   panes.replaceChildren();
   const byId = new Map(choices.map(choice => [choice.profile.id + '/' + choice.capture.id, choice]));
   const selectors = [];
@@ -760,11 +765,20 @@ $('#load-comparison').addEventListener('click', run(async () => {
         const image = node('img');
         image.alt = choice.capture.title;
         image.src = base(choice.profile.id) + '/' + choice.capture.file;
-        preview.append(node('h3', choice.capture.title), image);
+        const viewport = node('div');
+        viewport.className = 'comparison-scroll';
+        viewport.setAttribute('role', 'region');
+        viewport.setAttribute('aria-label', caption + ' · ' + choice.capture.title);
+        viewport.append(image);
+        preview.append(node('h3', choice.capture.title), viewport);
       }
       compare();
     }
-    selector.addEventListener('change', display);
+    selector.addEventListener('change', () => {
+      disconnectScroll();
+      display();
+      connectScroll();
+    });
     selectors.push(selector);
     pane.append(field(caption, selector), preview);
     panes.append(pane);
@@ -782,6 +796,10 @@ $('#load-comparison').addEventListener('click', run(async () => {
   }
   if (!duplicates.length) groupList.append(node('p', t.noDuplicates));
   $('#comparison-content').hidden = false;
+  function connectScroll() {
+    disconnectScroll = comparisonScroll($('#sync-scroll'), [...panes.querySelectorAll('.comparison-scroll')]);
+  }
+  connectScroll();
   selectors[0].focus();
 }));
 

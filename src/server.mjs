@@ -11,6 +11,7 @@ import { coverageMatrix, csvMatrix, duplicateGroups, markdownReport, portableRep
 import { logoBytes, profile, profiles, profileTemplate, saveProfile } from './profiles.mjs';
 
 const assets = new Map([
+  ['/comparison-scroll.mjs', ['comparison-scroll.mjs', 'text/javascript']],
   ['/coverage.mjs', ['coverage.mjs', 'text/javascript']],
   ['/', ['index.html', 'text/html']],
   ['/library-searches.mjs', ['library-searches.mjs', 'text/javascript']],

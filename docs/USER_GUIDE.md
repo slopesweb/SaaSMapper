@@ -124,7 +124,19 @@ filters. It contains profile names and item labels. Notes, images and capture
 details stay local. An empty list says nothing about feature availability.
 Checking a box in the file leaves the project unchanged.
 
-Select left and right screenshots for human comparison. An identical SHA-256
+Choose **Load screenshots for comparison** and select a screenshot on
+each side. When both images are taller than their panes, check
+**Synchronize scrolling** with Space. The right pane starts at the left
+pane's relative position. Tab to either pane and use the arrow keys,
+Home or End. Moving halfway down one scroll range takes the other to
+its midpoint, even if the pages have different heights. The control
+matches scroll progress. It cannot identify corresponding page sections.
+
+Uncheck the option to scroll independently without losing your place.
+Selecting a different image, reloading the comparison or switching projects
+turns synchronization off. Short images remain visible in full.
+
+An identical SHA-256
 indicates equality of stored bytes. The ZIP contains per-profile HTML/JSON,
 image assets, Markdown and the matrix. HTML, Markdown, and ZIP report labels
 follow the console language. User-entered labels and content retain their own

@@ -261,3 +261,25 @@ The expanded Playwright scenario passed node --check. Both launch attempts
 stopped before startup because chromium_headless_shell-1200 was missing
 and the system Chromium launcher had no executable. The full walkthrough
 and visual layout in a current browser remain unverified.
+
+## 2026-12-25 · Synchronized screenshot scrolling
+
+Verified the complete tree at f8e2381 and 130 original SHA-256 entries.
+Checked Spec Kit 1.4.6 against its manifest and ran the prerequisites for
+feature 010. Node.js 24.24.0 passed npm ci --ignore-scripts --offline,
+npm test (40 tests) and npm run build.
+
+Five tests cover bidirectional progress, rounding, bounds, image loading,
+resize, independent scrolling and cleanup. A temporary simulated DOM
+exercised the comparison handler with the loopback server and synthetic
+PNGs of heights 1500, 3060 and 60 pixels. Checked the two scroll directions,
+hash feedback, selection changes, reload and project isolation.
+
+Both Playwright scripts passed syntax checks. Launch attempts stopped
+because chromium_headless_shell-1200 was missing. A partial offscreen
+browser check showed the checkbox staying disabled after image loading
+without a resize notification. Added an explicit load handler and verified
+it with synthetic tests. The fallback browser host attempted an external
+connection and was blocked. No browser host or test harness is
+part of the product. Native keyboard scrolling and responsive layout in
+the final build remain unverified.
