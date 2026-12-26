@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Compare two selected screenshots with a draggable before and after divider. Use arrow keys, Home or End and read the visible percentages in English or Brazilian Portuguese.
+
 - Synchronize vertical scrolling between two tall screenshots. Scroll either pane by keyboard or pointer to compare relative positions across different page heights.
 
 - Download a Markdown review checklist grouped by profile for the active project. Separate pending reviews from captured items that need an evidence link.

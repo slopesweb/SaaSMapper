@@ -283,3 +283,24 @@ it with synthetic tests. The fallback browser host attempted an external
 connection and was blocked. No browser host or test harness is
 part of the product. Native keyboard scrolling and responsive layout in
 the final build remain unverified.
+
+## 2026-12-26 · Before and after divider
+
+The isolated checkout matched the full Git tree at 5247c8d and all 135
+original SHA-256 entries. Verified the Spec Kit 1.4.6 installation against
+its manifest and checked prerequisites for feature 011. Node.js 24.24.0
+passed npm ci --ignore-scripts --offline, npm test (44 tests) and npm run build.
+
+Four new synthetic tests cover pair selection, loading and failure, safe
+titles, slider values at both ends, accessible text, reopening, reset and
+late events. A temporary simulated DOM exercised the comparison handler
+with the real loopback API. Confirmed English and Brazilian Portuguese
+values, project isolation, hash feedback, independent scrolling and
+synchronized scrolling with unequal heights.
+
+Both browser scripts passed syntax checks. The expanded walkthrough covers
+pointer dragging, Home, End, arrow keys, reset and both languages. Launch
+attempts stopped before the UI opened because the Playwright Chromium
+headless shell (build 1200) and system Chromium executable were absent.
+Native pointer and keyboard interaction, responsive layout and theme
+appearance remain unverified, including the previous scrolling walkthrough.

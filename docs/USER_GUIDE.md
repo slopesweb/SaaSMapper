@@ -136,8 +136,20 @@ Uncheck the option to scroll independently without losing your place.
 Selecting a different image, reloading the comparison or switching projects
 turns synchronization off. Short images remain visible in full.
 
-An identical SHA-256
-indicates equality of stored bytes. The ZIP contains per-profile HTML/JSON,
+For an overlay, select two screenshots and expand **Compare before and
+after** below the panes. The left selection is Before and the right is
+After, regardless of capture dates. Drag the divider or focus it with Tab
+and use the arrow keys. Home reveals After and End reveals Before.
+The percentages describe the visible width of each layer. Images are
+centered and scaled proportionally, so different aspect ratios can leave
+margins. Use matching views for the closest alignment.
+
+Collapsing and reopening the view keeps the position. Selecting a new
+pair, reloading the comparison or switching projects clears the overlay.
+The next comparison starts at 50%. This view leaves exports unchanged.
+
+An identical SHA-256 indicates equality of stored bytes. The ZIP contains
+per-profile HTML/JSON,
 image assets, Markdown and the matrix. HTML, Markdown, and ZIP report labels
 follow the console language. User-entered labels and content retain their own
 language.

@@ -1,3 +1,4 @@
+import { comparisonDivider } from './comparison-divider.mjs';
 import { comparisonScroll } from './comparison-scroll.mjs';
 import { coverageFilter, readChecklist, statuses } from './coverage.mjs';
 import { restoreFilters } from './library-searches.mjs';
@@ -446,6 +447,7 @@ async function chooseProject(id) {
   disconnectScroll = undefined;
   $('#comparison-content').hidden = true;
   $('#comparison-panes').replaceChildren();
+  $('#comparison-divider').replaceChildren();
   $('#rename-project').disabled = id === 'default';
   setProjectLinks();
   for (const link of ['html', 'json', 'profile-export']) $('#' + link).removeAttribute('href');
@@ -777,7 +779,7 @@ $('#load-comparison').addEventListener('click', run(async () => {
     selector.addEventListener('change', () => {
       disconnectScroll();
       display();
-      connectScroll();
+      connectPreviews();
     });
     selectors.push(selector);
     pane.append(field(caption, selector), preview);
@@ -796,10 +798,11 @@ $('#load-comparison').addEventListener('click', run(async () => {
   }
   if (!duplicates.length) groupList.append(node('p', t.noDuplicates));
   $('#comparison-content').hidden = false;
-  function connectScroll() {
+  function connectPreviews() {
+    comparisonDivider($('#comparison-divider'), panes.querySelectorAll('.comparison-scroll img'), t);
     disconnectScroll = comparisonScroll($('#sync-scroll'), [...panes.querySelectorAll('.comparison-scroll')]);
   }
-  connectScroll();
+  connectPreviews();
   selectors[0].focus();
 }));
 
