@@ -37,8 +37,44 @@ export function coverageMatrix(entries) {
   return [...features.values()];
 }
 
+function csvField(value) {
+  // CSV quotes protect delimiters, but spreadsheets can still evaluate the text.
+  const unsafe = /^[\t\r\n]|^[\p{White_Space}\p{Cc}\p{Cf}]*[=+@-]/u.test(value.normalize('NFKC'));
+  return '"' + (unsafe ? "'" : '') + value.replaceAll('"', '""') + '"';
+}
+
+export function csvMatrix(entries, language) {
+  const copy = reportLanguage(language);
+  const columns = entries.map(({profile}) => profile);
+  const row = fields => fields.map(csvField).join(',') + '\r\n';
+  let csv = '\uFEFF' + row([copy.feature, ...columns.map(profile => profile.name)]);
+  for (const {label, cells} of coverageMatrix(entries)) {
+    csv += row([label, ...columns.map(({id}) => cells[id]?.map(({status, note}) =>
+      note ? copy[status] + ': ' + note : copy[status]).join('; ') ?? '')]);
+  }
+  return csv;
+}
+
 const md = value => String(value).replace(/[&<>]/g, char => escape(char))
   .replace(/[\\`*_{}\[\]()#+.!|~-]/g, '\\$&').replace(/[\r\n]+/g, ' ');
+
+export function reviewChecklist(entries, language) {
+  const copy = reportLanguage(language);
+  const sections = [];
+  for (const {profile, data} of entries) {
+    const ids = new Set(data.captures.map(capture => capture.id));
+    const tasks = [];
+    for (const {label, status, captureId} of profile.checklist) {
+      if (status === 'pending') {
+        tasks.push('- [ ] ' + copy.reviewPending + ' — ' + md(label));
+      } else if (status === 'captured' && (!captureId || !ids.has(captureId))) {
+        tasks.push('- [ ] ' + copy.linkEvidence + ' — ' + md(label));
+      }
+    }
+    if (tasks.length) sections.push('## ' + md(profile.name) + '\n\n' + tasks.join('\n'));
+  }
+  return '# ' + copy.reviewTitle + '\n\n' + (sections.join('\n\n') || copy.noTasks) + '\n';
+}
 
 export function markdownReport(brand, entries, language) {
   const copy = reportLanguage(language);

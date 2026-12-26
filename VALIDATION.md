@@ -127,3 +127,180 @@ Verified the email, phone, WhatsApp and private reporting targets in both
 READMEs, the landing page and SECURITY.md. GitHub showed private reporting
 as enabled. The advisory form opened under the maintainer account.
 No messages or test advisories were sent.
+
+## 2026-12-17 · Project-scoped saved searches
+
+Base d619325 on main. Node.js 24.24.0 installed the locked project offline
+with npm ci --ignore-scripts --offline. npm test passed 13 tests and npm run
+build passed. New checks exercise loopback HTTP, restart persistence, project
+isolation, same-name conflicts, concurrent saves, invalid input, deletion,
+export exclusion and restoration with unavailable filters.
+
+A temporary simulated DOM connected to the real loopback server exercised
+saving, restoring, switching projects, translated controls and both cancel
+and confirm paths for deletion. The updated project browser script passed
+node --check. Playwright could not launch Chromium because its executable
+was absent. Real browser rendering, keyboard and viewport checks remain
+pending. All fixtures were synthetic.
+
+## 2026-12-18 · Capture favorites
+
+Based on feature/daily-improvements at 3f5fd05. Node.js 24.24.0 passed all
+17 tests with npm test. npm run build passed. Four new synthetic tests
+cover identical images with separate IDs, restart persistence, project and
+profile boundaries, concurrent writes, invalid requests, damaged preferences,
+saved search compatibility and byte-identical ZIP and backup output.
+
+A temporary simulated DOM exercised both languages against the loopback
+server, including filtering, saving and restoring searches, switching
+projects and returning focus after removal. The expanded project browser
+script passed node --check. Playwright could not launch because its Chromium
+executable was missing. The separate browser could not reach the loopback
+server (ERR_CONNECTION_REFUSED). Real keyboard, rendering and responsive
+checks remain pending.
+
+## 2026-12-19 · Pending coverage filter
+
+Base dcd034d on feature/daily-improvements. The pinned SHA256SUMS blob,
+all 110 entries and the complete Git tree matched the isolated snapshot.
+Spec Kit 1.4.6 found the specification, plan and tasks for feature 005.
+Node.js 24.24.0 passed npm ci --ignore-scripts --offline, all 21 tests
+and npm run build. The four new synthetic tests cover a profile round trip
+with hidden edits, duplicate labels, all statuses, empty results, adding
+and removing rows, focus changes, click timing and validation recovery.
+
+A temporary simulated DOM using the local HTTP server exercised both
+languages, filtered saving, project switching, removal and empty feedback,
+plus saved searches and favorites. The expanded project browser script
+passed node --check. Playwright could not launch before or after the
+changes because chromium_headless_shell-1200 was absent. The system
+Chromium launcher also lacked its binary. Keyboard operation, native
+validation focus and layout in a real browser still need verification.
+
+## 2026-12-20 · CSV feature matrix
+
+Verified the isolated snapshot against feature/daily-improvements at
+745cad4, including all 115 SHA-256 entries. Spec Kit 1.4.6 found the
+specification, plan and tasks for feature 006. Node.js 24.24.0 passed
+npm ci --ignore-scripts --offline, npm test (25 tests) and npm run build.
+
+Four new synthetic tests cover UTF-8 BOM, CRLF records, multilingual labels,
+Unicode grouping, repeated statuses, sparse cells, multiline quoting,
+formula-like prefixes, empty input and the scoped attachment endpoint.
+The HTTP test checks project isolation and exclusion of capture, session
+and documentation text. Python's strict CSV reader independently recovered
+1,000 generated rows in each locale, including embedded CR, LF and quotes.
+
+A simulated DOM using the loopback server verified the link and CSV content
+after project and language changes. The updated keyboard download scenario
+passed node --check. Playwright could not launch before or after the change
+because chromium_headless_shell-1200 and the system Chromium binary were
+missing. Real browser downloads and spreadsheet application behavior remain
+unverified.
+
+## 2026-12-21 · Checklist evidence
+
+Verified the isolated snapshot against feature/daily-improvements at
+0613ef9, including all 119 SHA-256 entries and the full Git tree. Spec Kit
+1.4.6 found the specification, plan and tasks for feature 007. Node.js
+24.24.0 passed npm ci --ignore-scripts --offline, npm test (28 tests)
+and npm run build.
+
+Three new synthetic tests cover distinct records sharing one image, hidden
+rows, optional IDs, unlinking, project and profile isolation, HTTP rejection
+without overwriting saved links, reusable templates, full restore and
+rollback on a foreign reference. A temporary simulated DOM connected to
+the local HTTP server exercised selection, preview metadata, replacement,
+filtered saving, switching projects, English and pt-BR, reload and unlinking.
+
+The extended keyboard and preview scenario passed node --check. Playwright
+could not start before or after the changes because chromium_headless_shell-1200
+was missing and the system Chromium launcher had no binary. Native keyboard
+behavior, image rendering and responsive layout remain unverified.
+
+## 2026-12-22 · Captured items without linked evidence
+
+The isolated snapshot matched feature/daily-improvements at c407893,
+including the full Git tree and all 123 SHA-256 entries. Spec Kit 1.4.6
+found the specification, plan and tasks for feature 008. Node.js 24.24.0
+passed npm ci --ignore-scripts --offline, npm test (31 tests) and
+npm run build.
+
+All seven coverage filter tests passed. Three new synthetic cases cover
+missing and unresolved links, valid records, all four statuses, filter
+switching, draft preservation, focus transitions, refreshed records and
+validation recovery. A temporary simulated DOM using the real loopback
+server checked both languages, filtered saves, creating a pending item,
+project switching, and the zero-result count.
+
+The expanded Playwright script passed node --check. Both launch attempts
+stopped before the browser opened because chromium_headless_shell-1200
+was missing and the system Chromium launcher had no executable. Native
+keyboard behavior, screen layout and image rendering remain unverified.
+
+## 2026-12-24 · Markdown review checklist
+
+The isolated checkout matched the Git tree at 6e0e98b on
+feature/daily-improvements and all 126 original SHA-256 entries. Verified
+the installed Spec Kit 1.4.6 files and feature 009 prerequisites. Node.js
+24.24.0 passed npm ci --ignore-scripts --offline, npm test (35 tests)
+and npm run build.
+
+Four new tests cover task selection, duplicate labels, missing and foreign
+references, both languages, escaped Markdown and HTML, empty output,
+project isolation, origin checks and excluded content.
+
+A temporary offscreen Qt WebEngine 5.15.2 browser used the loopback server
+with synthetic projects. The test harness supplied Object.hasOwn,
+replaceChildren and toReversed for the older engine. Checked both link
+labels and responses, switched projects and activated the Portuguese link
+with Enter. The saved review-checklist.md matched the expected UTF-8 bytes.
+No browser harness or compatibility code ships with the application.
+
+The expanded Playwright scenario passed node --check. Both launch attempts
+stopped before startup because chromium_headless_shell-1200 was missing
+and the system Chromium launcher had no executable. The full walkthrough
+and visual layout in a current browser remain unverified.
+
+## 2026-12-25 · Synchronized screenshot scrolling
+
+Verified the complete tree at f8e2381 and 130 original SHA-256 entries.
+Checked Spec Kit 1.4.6 against its manifest and ran the prerequisites for
+feature 010. Node.js 24.24.0 passed npm ci --ignore-scripts --offline,
+npm test (40 tests) and npm run build.
+
+Five tests cover bidirectional progress, rounding, bounds, image loading,
+resize, independent scrolling and cleanup. A temporary simulated DOM
+exercised the comparison handler with the loopback server and synthetic
+PNGs of heights 1500, 3060 and 60 pixels. Checked the two scroll directions,
+hash feedback, selection changes, reload and project isolation.
+
+Both Playwright scripts passed syntax checks. Launch attempts stopped
+because chromium_headless_shell-1200 was missing. A partial offscreen
+browser check showed the checkbox staying disabled after image loading
+without a resize notification. Added an explicit load handler and verified
+it with synthetic tests. The fallback browser host attempted an external
+connection and was blocked. No browser host or test harness is
+part of the product. Native keyboard scrolling and responsive layout in
+the final build remain unverified.
+
+## 2026-12-26 · Before and after divider
+
+The isolated checkout matched the full Git tree at 5247c8d and all 135
+original SHA-256 entries. Verified the Spec Kit 1.4.6 installation against
+its manifest and checked prerequisites for feature 011. Node.js 24.24.0
+passed npm ci --ignore-scripts --offline, npm test (44 tests) and npm run build.
+
+Four new synthetic tests cover pair selection, loading and failure, safe
+titles, slider values at both ends, accessible text, reopening, reset and
+late events. A temporary simulated DOM exercised the comparison handler
+with the real loopback API. Confirmed English and Brazilian Portuguese
+values, project isolation, hash feedback, independent scrolling and
+synchronized scrolling with unequal heights.
+
+Both browser scripts passed syntax checks. The expanded walkthrough covers
+pointer dragging, Home, End, arrow keys, reset and both languages. Launch
+attempts stopped before the UI opened because the Playwright Chromium
+headless shell (build 1200) and system Chromium executable were absent.
+Native pointer and keyboard interaction, responsive layout and theme
+appearance remain unverified, including the previous scrolling walkthrough.

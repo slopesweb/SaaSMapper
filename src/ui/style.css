@@ -17,6 +17,8 @@ a { color: #075b63; }
 header :focus-visible { outline-color: #ffd482; }
 img { display: block; max-width: 100%; max-height: 34rem; object-fit: contain; }
 #preview { margin: 1rem 0; }
+#cards button[aria-pressed] { display: block; margin-top: .65rem; overflow-wrap: anywhere; }
+#cards button[aria-pressed="true"] { background: #ffda75; color: #172337; }
 .cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); margin-top: 1rem; }
 article, fieldset { min-width: 0; margin: .5rem 0; padding: .75rem; border: 1px solid #cadbe2; border-radius: .5rem; }
 .skip { position: absolute; transform: translateY(-200%); background: white; padding: .5rem; }
@@ -24,8 +26,10 @@ article, fieldset { min-width: 0; margin: .5rem 0; padding: .75rem; border: 1px 
 #status { position: sticky; top: 0; z-index: 1; background: #eef4f6; }
 #status:not(:empty) { padding: .5rem; }
 [hidden] { display: none !important; }
-#comparison select { width: 100%; min-width: 0; }
-#comparison img { margin-top: .5rem; }
+#comparison-panes select { width: 100%; min-width: 0; }
+#comparison-panes h3 { margin-top: .5rem; }
+.comparison-scroll { overflow: auto; max-height: clamp(12rem, 60vh, 34rem); overflow-anchor: none; }
+.comparison-scroll img { max-height: none; margin-inline: auto; }
 summary { overflow-wrap: anywhere; cursor: pointer; }
 :root[data-theme=dark] { color-scheme: dark; color: #eef5f7; background: #10202b; }
 [data-theme=dark] section, [data-theme=dark] article, [data-theme=dark] fieldset { background: #182d3a; border-color: #526878; }
@@ -40,5 +44,34 @@ textarea { font: inherit; min-height: 4rem; max-width: 100%; box-sizing: border-
 .statistics dd { margin: 0; font-size: 1.5rem; font-weight: 700; }
 #matrix { overflow: auto; }
 #matrix th, #matrix td { padding: .6rem; text-align: start; border-bottom: 1px solid #627b8a; }
+#items .evidence { width: 100%; min-width: 0; }
+#items .fields { margin-bottom: .5rem; }
+#items details { margin-top: .5rem; }
 #sessions { display: grid; gap: .5rem; margin-bottom: .5rem; }
 .fields > *, .toolbar > * { min-width: 0; max-width: 100%; }
+#comparison-divider details { margin-block: 1rem; }
+#comparison-divider summary { font-weight: 600; margin-bottom: .65rem; }
+.divider-frame { position: relative; isolation: isolate; height: clamp(14rem, 55vh, 34rem); overflow: hidden; border-radius: .5rem; }
+.divider-frame img { position: absolute; inset: 0; width: 100%; height: 100%; background: #243b4b; }
+.divider-frame img:first-child { z-index: 1; clip-path: inset(0 calc(100% - var(--split)) 0 0); }
+.divider-frame::before, .divider-frame::after {
+  position: absolute; z-index: 2; left: var(--split); transform: translateX(-50%); pointer-events: none;
+}
+.divider-frame::before {
+  content: ""; top: 0; bottom: 0; width: 3px; background: white; box-shadow: 0 0 0 1px #102c3d;
+}
+.divider-frame::after {
+  content: "↔"; top: calc(50% - 1.25rem); left: clamp(1.25rem, var(--split), 100% - 1.25rem);
+  width: 2.5rem; line-height: 2.5rem; text-align: center; border-radius: 50%; font-size: 1.5rem;
+  background: #105e59; color: white; box-shadow: inset 0 0 0 2px white;
+}
+/* Extend the native track by half a thumb on each side to align its center with the split. */
+.divider-frame input {
+  appearance: none; position: absolute; z-index: 3; top: 0; left: -1.25rem; height: 100%;
+  width: calc(100% + 2.5rem); max-width: none; margin: 0; border: 0; padding: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y;
+}
+.divider-frame input::-webkit-slider-thumb { appearance: none; width: 2.5rem; height: 2.5rem; }
+.divider-frame input::-moz-range-thumb { width: 2.5rem; height: 2.5rem; border: 0; }
+.divider-frame:focus-within { outline: 3px solid #ae4c00; outline-offset: 3px; }
+[data-theme=dark] .divider-frame:focus-within { outline-color: #ffd482; }
+.divider-frame + p { margin-top: .65rem; text-align: center; font-variant-numeric: tabular-nums; }

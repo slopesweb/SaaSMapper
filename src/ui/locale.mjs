@@ -1,6 +1,18 @@
 import { messages as english } from './messages.mjs';
 
 const brazilian = {
+  evidence: 'Captura aprovada', unlinked: 'Sem captura vinculada', previewEvidence: 'Ver captura vinculada',
+  noEvidenceChoices: 'Salve uma captura aprovada primeiro', missingEvidence: 'Captura indisponível',
+  evidenceReview: count => `Itens capturados que precisam de vínculo: ${count}. Este filtro verifica apenas a documentação.`,
+  noPending: 'Nenhum item pendente neste checklist.',
+  favorite: 'Favorito', favoriteAdded: 'Adicionado aos favoritos.', favoriteRemoved: 'Removido dos favoritos.',
+  favoriteError: 'Não foi possível atualizar o favorito. Recarregue o perfil e tente novamente.',
+  favoritesUnavailable: 'Não foi possível ler os favoritos. Suas capturas continuam disponíveis.',
+  invalidSearch: 'Confira o nome da busca e os filtros. Use até 1.000 caracteres na pesquisa.',
+  chooseSearch: 'Escolha uma busca', noSearches: 'Nenhuma busca salva',
+  searchSaved: 'Busca salva.', searchDeleted: 'Busca excluída.', searchRestored: 'Busca restaurada.',
+  searchUnavailable: 'Um filtro está indisponível neste perfil. Seus filtros foram mantidos.',
+  confirmDeleteSearch: name => `Excluir a busca salva “${name}”?`,
   pending: 'Pendente', captured: 'Capturado', skipped: 'Ignorado', unavailable: 'Indisponível',
   allTags: 'Todas as tags', empty: 'Nenhuma captura corresponde à seleção.',
   item: 'Item do checklist', label: 'Nome do item', status: 'Status da cobertura', note: 'Observação ou motivo',
@@ -12,6 +24,11 @@ const brazilian = {
   captureUnavailable: 'Captura de tela indisponível. Cole ou importe uma captura feita pelo sistema.',
   captureCanceled: 'Nenhuma imagem foi capturada.',
   sides: ['Captura da esquerda', 'Captura da direita'],
+  beforeAfter: 'Comparar antes e depois', before: 'Antes', after: 'Depois',
+  divider: 'Divisor de antes e depois',
+  dividerHelp: 'Arraste ou use as setas. Home mostra Depois e End mostra Antes. As imagens mantêm as proporções originais.',
+  dividerLoading: 'Carregando as duas capturas…',
+  dividerError: 'Não foi possível carregar as duas capturas. Confira os arquivos selecionados.',
   chooseScreenshot: 'Escolha uma captura',
   sameHash: 'Os arquivos têm o mesmo SHA-256.',
   differentHash: 'Os arquivos têm SHA-256 diferentes.',
@@ -31,6 +48,15 @@ const brazilian = {
 };
 
 const shell = {
+  'Captured without linked evidence': 'Capturados sem evidência vinculada',
+  'Pending only': 'Somente pendentes',
+  'Favorites only': 'Somente favoritos',
+  'Saved searches': 'Buscas salvas',
+  'Search name': 'Nome da busca',
+  'Save current filters': 'Salvar filtros atuais',
+  'Project searches': 'Buscas do projeto',
+  'Restore search': 'Restaurar busca',
+  'Delete search': 'Excluir busca',
   'Skip to content': 'Pular para o conteúdo',
   'Catalog sections': 'Seções do catálogo',
   Dashboard: 'Painel',
@@ -104,8 +130,13 @@ const shell = {
   'Add capture session': 'Adicionar sessão de captura',
   'Add checklist item': 'Adicionar item ao checklist',
   'Save profile': 'Salvar perfil',
+  'Synchronize scrolling': 'Sincronizar rolagem',
+  'Choose two tall screenshots. Scroll either pane with the arrow keys to compare relative positions.':
+    'Escolha duas capturas altas. Use as setas em qualquer painel para comparar posições relativas.',
   'Compare screenshots': 'Comparar capturas',
   'Load screenshots for comparison': 'Carregar capturas para comparação',
+  'Download feature matrix (CSV)': 'Baixar matriz de funcionalidades (CSV)',
+  'Download review checklist (Markdown)': 'Baixar checklist de revisão (Markdown)',
   'Download Markdown report': 'Baixar relatório Markdown',
   'Download project JSON': 'Baixar JSON do projeto',
   'Download portable report ZIP': 'Baixar relatório portátil em ZIP',
@@ -115,6 +146,10 @@ const shell = {
 };
 
 const errors = {
+  'Invalid capture reference': 'Referência de captura inválida.',
+  'Capture not found in this profile': 'Captura não encontrada neste perfil.',
+  'Search name already used': 'Já existe uma busca com esse nome neste projeto.',
+  'Search not found': 'Busca não encontrada.',
   'Local storage error': 'Erro no armazenamento local.',
   'Project already exists': 'Esse projeto já existe.',
   'Invalid project backup': 'Backup de projeto inválido.',

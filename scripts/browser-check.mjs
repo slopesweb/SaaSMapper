@@ -23,6 +23,11 @@ try {
   const asset = await browser.newPage({viewport: {width: 320, height: 160}});
   await asset.setContent('<h1>Synthetic overview</h1><p>Demo data only</p>');
   const png = await asset.screenshot();
+  const tall = [];
+  for (const height of [1500, 3060]) {
+    await asset.setViewportSize({width: 320, height});
+    tall.push(await asset.screenshot());
+  }
   await asset.close();
 
   await page.goto(origin);
@@ -120,6 +125,74 @@ try {
   });
   await page.getByText('The files have identical SHA-256 hashes.').waitFor();
   assert.equal(await page.locator('#duplicates details').count(), 1);
+  for (const [index, bytes] of tall.entries()) {
+    await addCapture(root, {profile: 'synthetic', bytes, title: 'Long page ' + index,
+      section: 'Overview', approved: true});
+  }
+  await page.getByRole('button', {name: 'Load screenshots for comparison'}).click();
+  const sync = page.getByRole('checkbox', {name: 'Synchronize scrolling'});
+  const selectors = page.locator('#comparison-panes select');
+  for (const index of [0, 1]) {
+    const selector = selectors.nth(index);
+    const choice = selector.locator('option').filter({hasText: 'Long page ' + index});
+    await choice.waitFor({state: 'attached'});
+    await selector.selectOption(await choice.getAttribute('value'));
+  }
+  await page.waitForFunction(() => !document.querySelector('#sync-scroll').disabled);
+  assert.equal(await sync.isChecked(), false);
+  const left = page.getByRole('region', {name: 'Left screenshot · Long page 0'});
+  const right = page.getByRole('region', {name: 'Right screenshot · Long page 1'});
+  await left.evaluate(pane => { pane.scrollTop = (pane.scrollHeight - pane.clientHeight) / 2; });
+  assert.equal(await right.evaluate(pane => pane.scrollTop), 0);
+  await sync.press('Space');
+  const aligned = fraction => page.waitForFunction(value =>
+    [...document.querySelectorAll('.comparison-scroll')].every(pane =>
+      Math.abs(pane.scrollTop / (pane.scrollHeight - pane.clientHeight) - value) < 0.003), fraction);
+  await aligned(0.5);
+  await right.press('End');
+  await aligned(1);
+  await left.press('Home');
+  await aligned(0);
+  await sync.press('Space');
+  await right.press('End');
+  await page.waitForFunction(() => document.querySelectorAll('.comparison-scroll')[1].scrollTop > 0);
+  assert.equal(await left.evaluate(pane => pane.scrollTop), 0);
+  const divider = page.getByRole('slider', {name: 'Before and after divider'});
+  await page.getByText('Compare before and after', {exact: true}).press('Enter');
+  await divider.waitFor();
+  assert.equal(await divider.getAttribute('aria-valuetext'), 'Before 50%, After 50%');
+  await divider.press('Home');
+  assert.equal(await divider.inputValue(), '0');
+  await divider.press('ArrowRight');
+  assert.equal(await divider.inputValue(), '1');
+  await divider.press('End');
+  assert.equal(await divider.getAttribute('aria-valuetext'), 'Before 100%, After 0%');
+  await divider.press('ArrowLeft');
+  assert.equal(await divider.inputValue(), '99');
+  const frame = page.locator('.divider-frame');
+  await frame.scrollIntoViewIfNeeded();
+  const bounds = await frame.boundingBox();
+  const y = bounds.y + bounds.height / 2;
+  await page.mouse.move(bounds.x + bounds.width * 0.99, y);
+  await page.mouse.down();
+  await page.mouse.move(bounds.x + bounds.width / 4, y, {steps: 12});
+  await page.mouse.up();
+  const split = Number(await divider.inputValue());
+  assert.ok(Math.abs(split - 25) <= 2);
+  assert.equal(await frame.evaluate(el => el.style.getPropertyValue('--split')), split + '%');
+  assert.equal(await sync.isChecked(), false);
+  await selectors.nth(1).selectOption('');
+  assert.equal(await frame.count(), 0);
+  assert.equal(await sync.isDisabled(), true);
+  await page.getByLabel('Language').selectOption('pt-BR');
+  await page.getByRole('checkbox', {name: 'Sincronizar rolagem'}).waitFor();
+  await page.getByRole('combobox', {name: 'Captura da direita', exact: true}).selectOption({index: 1});
+  await page.getByText('Comparar antes e depois', {exact: true}).press('Enter');
+  const portuguese = page.getByRole('slider', {name: 'Divisor de antes e depois'});
+  await portuguese.waitFor();
+  assert.equal(await portuguese.getAttribute('aria-valuetext'), 'Antes 50%, Depois 50%');
+  await page.locator('#language').selectOption('en-US');
+
   const [download] = await Promise.all([
     page.waitForEvent('download'), page.getByRole('link', {name: 'Download portable report ZIP'}).click()
   ]);

@@ -1,3 +1,5 @@
+import { favorites, setFavorite } from './favorites.mjs';
+import { searches, changeSearches } from './searches.mjs';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { resolve, join } from 'node:path';
@@ -5,11 +7,15 @@ import { pathToFileURL } from 'node:url';
 import { addCapture, imageLimit, label, manifest, profilePath, render } from './catalog.mjs';
 import { backupLimit, backupProject, restoreProject } from './backup.mjs';
 import { createProject, project, projectRoot, projects, renameProject, storageRoot } from './workspace.mjs';
-import { coverageMatrix, duplicateGroups, markdownReport, portableReport, review } from './report.mjs';
+import { coverageMatrix, csvMatrix, duplicateGroups, markdownReport, portableReport, review, reviewChecklist } from './report.mjs';
 import { logoBytes, profile, profiles, profileTemplate, saveProfile } from './profiles.mjs';
 
 const assets = new Map([
+  ['/comparison-divider.mjs', ['comparison-divider.mjs', 'text/javascript']],
+  ['/comparison-scroll.mjs', ['comparison-scroll.mjs', 'text/javascript']],
+  ['/coverage.mjs', ['coverage.mjs', 'text/javascript']],
   ['/', ['index.html', 'text/html']],
+  ['/library-searches.mjs', ['library-searches.mjs', 'text/javascript']],
   ['/app.mjs', ['app.mjs', 'text/javascript']],
   ['/capture.mjs', ['capture.mjs', 'text/javascript']],
   ['/locale.mjs', ['locale.mjs', 'text/javascript']],
@@ -67,6 +73,10 @@ export function catalogServer({root = storageRoot(), brand = 'Visual Catalog'} =
       const selected = await project(root, projectId);
       const localRoot = projectRoot(root, projectId);
       if (scope) path = '/api' + (scope[2] ?? '');
+      if (path === '/api/searches') {
+        if (request.method === 'GET') return send(await searches(localRoot));
+        if (request.method === 'POST') return send(await changeSearches(localRoot, await readJson(request, 16384)));
+      }
       if (request.method === 'POST' && path === '/api/project-settings') {
         const {name} = await readJson(request, 4096);
         return send(await renameProject(root, projectId, name));
@@ -77,14 +87,26 @@ export function catalogServer({root = storageRoot(), brand = 'Visual Catalog'} =
       }
       if (request.method === 'POST' && path === '/api/profile-import') {
         const input = await readJson(request, 2 * 1024 * 1024);
-        if (input.version !== 1) throw new Error('Invalid profile template');
+        if (input.version !== 1 || (Array.isArray(input.checklist) && input.checklist.some(item => item?.captureId !== undefined))) {
+          throw new Error('Invalid profile template');
+        }
         if ((await profiles(localRoot)).some(profile => profile.id === input.id)) throw new Error('That profile already exists');
         return send(await saveProfile(localRoot, input.id, {...input, sessions: []}));
       }
-      if (request.method === 'GET' && ['/api/review', '/api/report.json', '/api/report.md'].includes(path)) {
+      if (request.method === 'GET' && ['/api/review', '/api/report.json', '/api/report.md', '/api/review-checklist.md'].includes(path)) {
         const entries = await review(localRoot);
-        if (path.endsWith('.md')) return send(markdownReport(brand, entries, language), 'text/markdown');
+        if (path === '/api/review-checklist.md') {
+          response.setHeader('Content-Disposition', 'attachment; filename="review-checklist.md"');
+          return send(reviewChecklist(entries, language), 'text/markdown');
+        }
+        if (path === '/api/report.md') return send(markdownReport(brand, entries, language), 'text/markdown');
         return send({entries, duplicates: duplicateGroups(entries), matrix: coverageMatrix(entries)});
+      }
+      if (request.method === 'GET' && path === '/api/matrix.csv') {
+        const entries = (await profiles(localRoot)).map(profile => ({profile}));
+        const csv = csvMatrix(entries, language);
+        response.setHeader('Content-Disposition', 'attachment; filename="feature-matrix.csv"');
+        return send(csv, 'text/csv');
       }
       if (request.method === 'GET' && path === '/api/backup.json') {
         response.setHeader('Content-Disposition', 'attachment; filename="saasmapper-backup.json"');
@@ -100,7 +122,10 @@ export function catalogServer({root = storageRoot(), brand = 'Visual Catalog'} =
       const [, id, action] = match;
       if (request.method === 'GET') {
         const data = await manifest(localRoot, id);
-        if (!action) return send({data, profile: await profile(localRoot, id)});
+        if (!action) return send({
+          data, profile: await profile(localRoot, id),
+          favorites: await favorites(localRoot, id, data.captures)
+        });
         if (action === 'profile.json') return send(profileTemplate(await profile(localRoot, id)));
         if (action === 'logo') {
           const logo = logoBytes((await profile(localRoot, id)).logo);
@@ -114,6 +139,9 @@ export function catalogServer({root = storageRoot(), brand = 'Visual Catalog'} =
         if (/^images\/[a-f0-9]{64}\.(png|jpg)$/.test(action) && data.captures.some(c => c.file === action)) {
           return send(await readFile(join(profilePath(localRoot, id), action)), action.endsWith('.png') ? 'image/png' : 'image/jpeg');
         }
+      }
+      if (request.method === 'POST' && action === 'favorites') {
+        return send(await setFavorite(localRoot, id, await readJson(request, 1024)));
       }
       if (request.method === 'POST' && ['settings', 'captures'].includes(action)) {
         const input = await readJson(request);

@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { mkdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { captureMetadata, imageType, label, profilePath, storeImage, writeAtomic } from './catalog.mjs';
-import { validateProfile } from './profiles.mjs';
+import { checkEvidence, validateProfile } from './profiles.mjs';
 import { review } from './report.mjs';
 import { createProject } from './workspace.mjs';
 
@@ -25,6 +25,7 @@ export async function backupProject(root, name) {
   const images = Object.create(null);
   let size = 0;
   for (const {profile, data} of entries) {
+    checkEvidence(profile.checklist, new Set(data.captures.map(capture => capture.id)));
     for (const capture of data.captures) {
       const file = checkedFile(capture);
       const bytes = await readFile(join(profilePath(root, profile.id), file));
@@ -72,6 +73,7 @@ export async function restoreProject(root, id, bundle) {
       const sessions = new Set(profile.sessions.map(session => session.id));
       const ids = new Set();
       const captures = entry.data.captures.map(capture => normalizeCapture(capture, sessions, ids));
+      checkEvidence(profile.checklist, ids);
       await mkdir(join(dir, 'images'), {recursive: true, mode: 0o700});
       const files = new Set(captures.map(capture => capture.file));
       for (const file of files) {
